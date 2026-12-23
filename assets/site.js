@@ -1,4 +1,14 @@
 (function () {
+    // Woojer affiliate links.
+    // `default` applies to every Woojer affiliate CTA; fill any product key to override individually.
+    const WOOJER_AFFILIATE = {
+        default: "https://www.woojer.com/?ref=mqmovqwq&utm_medium=affiliate&utm_source=mqmovqwq",
+        vest4: "",
+        vest4Meta: "",
+        strap4: "",
+        mat: ""
+    };
+
     const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     const page = file === "" ? "index.html" : file;
 
@@ -8,6 +18,7 @@
         ["access.html", "Event access"],
         ["goods.html", "Made goods"],
         ["computers.html", "Computers"],
+        ["woojer.html", "Woojer"],
         ["work.html", "Work"],
         ["about.html", "About"]
     ];
@@ -65,6 +76,19 @@
         return bare ? control : "<div>" + control + "</div>";
     }
 
+    const affiliateLinks = document.querySelectorAll("[data-woojer-link]");
+    if (affiliateLinks.length) {
+        affiliateLinks.forEach(function (anchor) {
+            const key = anchor.getAttribute("data-woojer-link") || "default";
+            const url = (WOOJER_AFFILIATE[key] || WOOJER_AFFILIATE.default || "").trim();
+            if (url) {
+                anchor.setAttribute("href", url);
+                anchor.setAttribute("target", "_blank");
+                anchor.setAttribute("rel", "sponsored noopener noreferrer");
+            }
+        });
+    }
+
     const mount = document.getElementById("quote-mount");
     if (!mount) return;
 
@@ -81,7 +105,10 @@
                     '<option value="video">Caption a finished video</option>' +
                     '<option value="goods">Print, engraving, or a mark</option>' +
                     '<option value="computer">Computer build or upgrade</option>' +
-                    '<option value="woojer">Woojer Vest 4</option>' +
+                    '<option value="woojer">Woojer haptics (general or bulk order)</option>' +
+                    '<option value="woojer-vest">Woojer Vest 4 / Made for Meta</option>' +
+                    '<option value="woojer-strap">Woojer Strap 4</option>' +
+                    '<option value="woojer-mat">Woojer Mat / Mat Plus / Mat Pro</option>' +
                     '<option value="other">Something else</option>' +
                 "</select></div>" +
                 field("Date needed", "date", "date", false, false) +
@@ -102,6 +129,9 @@
         goods: true,
         computer: true,
         woojer: true,
+        "woojer-vest": true,
+        "woojer-strap": true,
+        "woojer-mat": true,
         other: true
     };
     const requested = new URLSearchParams(location.search).get("offer");

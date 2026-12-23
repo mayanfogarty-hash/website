@@ -34,11 +34,21 @@ Deaf-owned shop based in Philomath, Oregon. Provides local tech and electronics 
 - **Mid-Range Build**: $1,000–$1,800 + assembly ($100–$200). AMD Ryzen 5 7600X or Intel Core Ultra 7, NVIDIA RTX 5060/5070 or AMD RX 9070 XT, 32GB DDR5-6000+, 1–2TB Gen 4 NVMe SSD, liquid cooling.
 - **High-End Build**: Quoted from parts list. AMD Ryzen 9 9950X3D or Intel Core i9, NVIDIA RTX 5090 / RX 9000, 32GB+ DDR5, 2TB+ Gen 5 NVMe, 850–1000W+ Gold/Platinum. Assembly fee: $100–$200.
 - **Hardware Upgrades**: Swapping components in existing rigs. Labor is $50–$100+ depending on part.
-- **Woojer Vest 4**: Haptic feedback vest carried under bulk distribution agreement for $407 (current retail list price).
 
 ---
 
-## 4. Made Goods & Fabrication (`goods.html`)
+## 4. Woojer Haptic Audio Lineup (`woojer.html`)
+- **Partner Model**: Maximize Your Tech is a Woojer affiliate partner (direct store purchases earn the shop a commission at no extra cost) and also quotes multi-unit bulk orders and local Willamette Valley setup.
+- **Woojer Vest 4** (regular MSRP $479; Made for Meta white edition $499): Six OSCI TRX2 torso transducers (1–250 Hz), up to 10-hour battery, Bluetooth 5, 3.5 mm line-in, USB-C digital audio.
+- **Woojer Strap 4** (regular MSRP $169): Compact 240 g wearable with one OSCI TRX2 transducer for chest, waist, or spine wear; up to 10-hour battery; Core Black plus Call of Duty: Black Ops 7 and Fortnite editions.
+- **Woojer Mat Family** (75 × 30 in full-body folding mats, 1–250 Hz, HSA/FSA eligible via Woojer):
+  - **Woojer MAT** ($999 MSRP): 6 zones, 1.5 in thick, folds into carrying bag.
+  - **Woojer MAT Plus** ($1,490 MSRP): 6 zones, 1.9 in 3-layer comfort foam, removable washable cover, wired earbuds included.
+  - **Woojer MAT Pro** ($2,990 MSRP): 12 zones, 3.0 in multi-layer cushioning (~15 lbs), built-in personal audio speakers, washable cover.
+
+---
+
+## 5. Made Goods & Fabrication (`goods.html`)
 - **Labor Rate**: Published shop rate of $25 / hour. Materials and machine time quoted by size.
 - **Vinyl Decals, Hats & Mugs**: Precision cut vinyl for flat surfaces, vehicle decals, heat press for hats and mugs. Blank items can be supplied by customer or sourced.
 - **3D Printing**: Bed sizes up to 6×6" (Medium) and 12×12" (Large). Rapid prototypes, replacement parts, brackets, enclosures.
@@ -46,6 +56,6 @@ Deaf-owned shop based in Philomath, Oregon. Provides local tech and electronics 
 
 ---
 
-## 5. Quote Submission & Ordering
+## 6. Quote Submission & Ordering
 Quotes can be requested directly via email or through the web interface at `https://maximizeyourtech.com/contact.html#quote`.
 No sensitive credentials or user data are stored on the web server; requests format directly to `mailto:mayan.fogarty@maximizeyourtech.com`.
