@@ -89,6 +89,42 @@
         });
     }
 
+    document.querySelectorAll("[data-copy-code]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const code = btn.getAttribute("data-copy-code") || "";
+            if (!code) return;
+            const original = btn.textContent;
+            function confirmCopy() {
+                btn.textContent = "Copied!";
+                btn.classList.add("is-copied");
+                setTimeout(function () {
+                    btn.textContent = original;
+                    btn.classList.remove("is-copied");
+                }, 2200);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(confirmCopy, function () {
+                    fallbackCopy(code, confirmCopy);
+                });
+            } else {
+                fallbackCopy(code, confirmCopy);
+            }
+        });
+    });
+
+    function fallbackCopy(text, done) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(area);
+        done();
+    }
+
     const mount = document.getElementById("quote-mount");
     if (!mount) return;
 

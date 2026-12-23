@@ -38,7 +38,7 @@ Deaf-owned shop based in Philomath, Oregon. Provides local tech and electronics 
 ---
 
 ## 4. Woojer Haptic Audio Lineup (`woojer.html`)
-- **Partner Model**: Maximize Your Tech is a Woojer affiliate partner (direct store purchases earn the shop a commission at no extra cost) and also quotes multi-unit bulk orders and local Willamette Valley setup.
+- **Partner Model**: Maximize Your Tech is a Woojer affiliate partner (direct store purchases earn the shop a commission at no extra cost; visitors save 10% at Woojer checkout with coupon code `MaximizeYourTech`) and also quotes multi-unit bulk orders and local Willamette Valley setup.
 - **Woojer Vest 4** (regular MSRP $479; Made for Meta white edition $499): Six OSCI TRX2 torso transducers (1–250 Hz), up to 10-hour battery, Bluetooth 5, 3.5 mm line-in, USB-C digital audio.
 - **Woojer Strap 4** (regular MSRP $169): Compact 240 g wearable with one OSCI TRX2 transducer for chest, waist, or spine wear; up to 10-hour battery; Core Black plus Call of Duty: Black Ops 7 and Fortnite editions.
 - **Woojer Mat Family** (75 × 30 in full-body folding mats, 1–250 Hz, HSA/FSA eligible via Woojer):
