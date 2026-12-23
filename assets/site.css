@@ -182,161 +182,68 @@ p { margin: 0 0 0.8rem; }
     text-underline-offset: 0.2em;
 }
 
-.hero {
-    position: relative;
-    min-height: 100svh;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-    padding: 5.5rem 0 3.25rem;
+.woojer-hero-band {
+    padding: 2.6rem 0 3.25rem;
 }
 
-#shop-gears {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+.woojer-hero-head {
+    max-width: 44rem;
+    margin: 0 auto 1.65rem;
+    text-align: center;
 }
 
-.hero-stage {
-    position: relative;
-    z-index: 1;
-    width: min(72rem, calc(100% - 2.5rem));
-    margin-inline: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    gap: 1.5rem;
-    align-items: end;
+.woojer-hero-head .woojer-wordmark {
+    margin: 0 auto 0.75rem;
+    height: 1.6rem;
 }
 
-.hero-copy {
-    position: relative;
-    padding: 1.5rem 1.5rem 1.35rem;
-    background: rgba(14, 13, 11, 0.86);
-    border: 1px solid var(--line);
+.woojer-hero-title {
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    margin: 0 0 0.6rem;
 }
 
-.hero-woojer {
-    position: relative;
-    padding: 1.4rem 1.45rem 1.2rem;
-    background: rgba(14, 13, 11, 0.9);
-    border: 1px solid rgba(240, 180, 41, 0.32);
+.woojer-hero-head .lede {
+    margin: 0 auto;
+    max-width: 38rem;
 }
 
-.hero-woojer-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    margin: 0 0 0.65rem;
+.woojer-hero-head .promo-strip {
+    width: fit-content;
+    max-width: 100%;
+    margin: 1rem auto 0;
+    gap: 0.65rem 1.25rem;
+    text-align: left;
 }
 
-.hero-woojer-top .woojer-wordmark {
-    height: 1.35rem;
-    margin: 0;
-}
-
-.hero-woojer-top .kicker {
-    margin: 0;
-}
-
-.hero-woojer h2 {
-    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
-    margin: 0 0 0.45rem;
-}
-
-.hero-woojer .lede {
-    font-size: 0.96rem;
-    margin: 0 0 0.85rem;
-}
-
-.hero-woojer .promo-strip {
-    margin: 0 0 0.95rem;
-    padding: 0.6rem 0.8rem;
-}
-
-.hero-woojer .promo-strip-text {
-    font-size: 0.88rem;
-    gap: 0.35rem 0.5rem;
-}
-
-.hero-woojer .promo-code {
-    font-size: 0.88rem;
-}
-
-.hero-woojer-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    margin: 0 0 0.95rem;
-}
-
-.hero-woojer-item {
-    display: flex;
-    flex-direction: column;
-    background: var(--bg);
-    text-decoration: none;
-    color: inherit;
-    min-width: 0;
-}
-
-.hero-woojer-item:hover { background: var(--bg-raise); }
-
-.hero-woojer-thumb {
-    aspect-ratio: 16 / 10;
-    background: var(--bg-raise);
-    border-bottom: 1px solid var(--line);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
+.woojer-hero-head .button-row {
     justify-content: center;
+    margin: 1.05rem 0 0;
 }
 
-.hero-woojer-thumb.is-light {
-    background: #fff;
-    padding: 0.35rem;
+.woojer-hero-disclosure {
+    text-align: center;
+    margin: 0.9rem auto 0;
+    max-width: 52rem;
 }
 
-.hero-woojer-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+.shop-intro {
+    border-top: 1px solid var(--line);
+    padding: 3rem 0 1.5rem;
 }
 
-.hero-woojer-thumb.is-light img {
-    object-fit: contain;
+.shop-intro-box {
+    padding: 2rem 2.25rem 1.85rem;
+    background: var(--bg-raise);
+    border: 1px solid var(--line);
 }
 
-.hero-woojer-meta {
-    padding: 0.55rem 0.65rem 0.65rem;
+.shop-intro-box h1 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    max-width: 44rem;
 }
 
-.hero-woojer-meta strong {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.25;
-}
-
-.hero-woojer-meta span {
-    display: block;
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 0.15rem;
-}
-
-.hero-woojer .button-row {
-    margin: 0 0 0.65rem;
-}
-
-.hero-woojer .fine {
-    font-size: 0.82rem;
-    margin: 0;
+.shop-intro-box .lede {
+    max-width: 44rem;
 }
 
 .kicker {
@@ -852,29 +759,18 @@ textarea { min-height: 8rem; resize: vertical; }
     .nav-links.is-open { display: flex; }
 
     .doors, .split, .offer, .form-grid, .site-footer-inner,
-    .media-grid, .tier-grid, .woojer-cards, .buy-grid, .hero-stage {
+    .media-grid, .tier-grid, .woojer-cards, .buy-grid {
         grid-template-columns: 1fr;
     }
 
     .product-band .split-reverse > :first-child,
     .product-band .split-reverse > :last-child { order: initial; }
 
-    .hero {
-        min-height: auto;
-        padding: 5.5rem 0 2.5rem;
-    }
-
-    .hero-woojer-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .shop-intro-box {
+        padding: 1.35rem 1.25rem 1.25rem;
     }
 
     .form-grid .full { grid-column: auto; }
-}
-
-@media (max-width: 400px) {
-    .hero-woojer-grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
