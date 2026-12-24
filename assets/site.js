@@ -24,6 +24,23 @@
         } catch (e) {}
     }
 
+    const SOCIAL_LINKS = [
+        {
+            id: "instagram",
+            label: "Instagram",
+            handle: "@maximizeyourtech",
+            url: "https://www.instagram.com/maximizeyourtech/",
+            icon: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+        },
+        {
+            id: "threads",
+            label: "Threads",
+            handle: "@maximizeyourtech",
+            url: "https://www.threads.com/@maximizeyourtech",
+            icon: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 0-2.5 5.4"/><path d="M15.8 11.4c-.2-2.2-1.6-3.4-3.7-3.4-1.8 0-3.1.8-3.6 2.1"/><path d="M15.8 11.4c.1 1.6-.4 3.4-1.7 4.3-1.1.8-2.9.9-4.1.2-1.1-.6-1.5-1.9-1-2.9.6-1.1 2-1.6 3.7-1.4 1.3.1 2.4.5 3.1 1.1.9.8 1.5 1.9 1.5 3.2 0 2.9-2.2 4.6-5.4 4.6-3.9 0-6.9-2.9-6.9-7.5S8.1 4.5 12 4.5c3.5 0 6.1 2 6.8 5.2"/></svg>'
+        }
+    ];
+
     const links = [
         ["index.html", "Home"],
         ["delivery.html", "Tech delivery"],
@@ -62,12 +79,18 @@
 
     const footer = document.getElementById("site-footer");
     if (footer) {
+        const socialHtml = SOCIAL_LINKS.map(function (s) {
+            return '<a class="social-link" href="' + s.url + '" target="_blank" rel="noopener noreferrer" data-social="' + s.id + '" aria-label="' + s.label + ' (' + s.handle + ')">' +
+                s.icon + "<span>" + s.label + "</span></a>";
+        }).join("");
+
         footer.innerHTML =
             '<div class="site-footer-inner">' +
                 "<div>" +
                     "<h2>Shop</h2>" +
                     "<p>Maximize Your Tech, LLC<br>560 Mc Call Way<br>Philomath, OR 97370</p>" +
                     '<p><a href="mailto:mayan.fogarty@maximizeyourtech.com">mayan.fogarty@maximizeyourtech.com</a></p>' +
+                    '<div class="social-row" aria-label="Social media">' + socialHtml + "</div>" +
                 "</div>" +
                 "<div>" +
                     "<h2>Hours</h2>" +
@@ -156,6 +179,15 @@
         document.body.removeChild(area);
         done();
     }
+
+    document.querySelectorAll("[data-social]").forEach(function (anchor) {
+        anchor.addEventListener("click", function () {
+            trackEvent("social_link_click", {
+                platform: anchor.getAttribute("data-social") || "",
+                source_page: page
+            });
+        });
+    });
 
     const mount = document.getElementById("quote-mount");
     if (!mount) return;
