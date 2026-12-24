@@ -23,3 +23,7 @@
   - Monday–Thursday: 9:00 a.m. – 3:00 p.m.
   - Friday: 9:00 a.m. – 12:00 p.m.
   - Saturday–Sunday: Closed
+
+## Full Knowledge Base
+
+- [llms-full.txt](https://maximizeyourtech.com/llms-full.txt): Detailed service tiers, pricing, hardware specs, and ordering details.

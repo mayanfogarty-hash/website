@@ -73,6 +73,7 @@ p { margin: 0 0 0.8rem; }
 
 .site-header-inner,
 .site-footer-inner,
+.site-footer-note,
 .wrap {
     width: min(72rem, calc(100% - 2.5rem));
     margin-inline: auto;
@@ -629,6 +630,55 @@ p { margin: 0 0 0.8rem; }
 
 .buy-card p:last-child { margin-bottom: 0; }
 
+.faq-list {
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--line);
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--line);
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--serif);
+    font-size: 1.18rem;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+    content: "+";
+    font-family: var(--sans);
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--bulb);
+    flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+    content: "\2212";
+}
+
+.faq-item p {
+    margin: 0 0 1.15rem;
+    max-width: 52rem;
+    color: var(--muted);
+}
+
+.not-found {
+    max-width: 42rem;
+    padding: 2rem 0;
+}
+
 .price {
     font-family: var(--serif);
     font-size: 2.4rem;
@@ -737,6 +787,29 @@ textarea { min-height: 8rem; resize: vertical; }
     gap: 1rem;
     border-top: 1px solid var(--line);
     padding: 0.35rem 0;
+}
+
+.site-footer-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+}
+
+.site-footer-note .fine {
+    margin: 0;
+    max-width: 46rem;
+    font-size: 0.84rem;
+}
+
+.site-footer-links {
+    margin: 0;
+    font-size: 0.88rem;
+    white-space: nowrap;
 }
 
 @media (max-width: 960px) {

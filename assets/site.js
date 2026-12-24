@@ -9,8 +9,20 @@
         mat: ""
     };
 
+    const base = location.protocol === "file:" ? "" : "/";
     const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     const page = file === "" ? "index.html" : file;
+
+    function trackEvent(eventName, params) {
+        try {
+            window.dataLayer = window.dataLayer || [];
+            const payload = Object.assign({ event: eventName }, params || {});
+            window.dataLayer.push(payload);
+            if (typeof window.gtag === "function") {
+                window.gtag("event", eventName, params || {});
+            }
+        } catch (e) {}
+    }
 
     const links = [
         ["index.html", "Home"],
@@ -27,16 +39,16 @@
     if (header) {
         const items = links.map(function (item) {
             const current = item[0] === page ? ' aria-current="page"' : "";
-            return '<li><a href="' + item[0] + '"' + current + ">" + item[1] + "</a></li>";
+            return '<li><a href="' + base + item[0] + '"' + current + ">" + item[1] + "</a></li>";
         }).join("");
 
         header.innerHTML =
             '<div class="site-header-inner">' +
-                '<a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true"></span>Maximize Your Tech</a>' +
+                '<a class="wordmark" href="' + base + 'index.html"><span class="wordmark-mark" aria-hidden="true"></span>Maximize Your Tech</a>' +
                 '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>' +
                 '<ul class="nav-links" id="site-nav">' +
                     items +
-                    '<li><a class="button" href="contact.html#quote">Request a quote</a></li>' +
+                    '<li><a class="button" href="' + base + 'contact.html#quote">Request a quote</a></li>' +
                 "</ul>" +
             "</div>";
 
@@ -54,7 +66,7 @@
             '<div class="site-footer-inner">' +
                 "<div>" +
                     "<h2>Shop</h2>" +
-                    "<p>Maximize Your Tech, LLC<br>560 Mc Call Way<br>Philomath, OR</p>" +
+                    "<p>Maximize Your Tech, LLC<br>560 Mc Call Way<br>Philomath, OR 97370</p>" +
                     '<p><a href="mailto:mayan.fogarty@maximizeyourtech.com">mayan.fogarty@maximizeyourtech.com</a></p>' +
                 "</div>" +
                 "<div>" +
@@ -65,12 +77,20 @@
                         "<li><span>Sat–Sun</span><span>Closed</span></li>" +
                     "</ul>" +
                 "</div>" +
+            "</div>" +
+            '<div class="site-footer-note">' +
+                '<p class="fine">Privacy &amp; affiliate disclosure: This site uses Google Tag to measure traffic and earns commissions on qualifying Woojer affiliate purchases at no extra cost to you. Quote forms open your email client and do not store data on this site.</p>' +
+                '<p class="site-footer-links">' +
+                    '<a href="' + base + 'woojer.html">Woojer haptics</a> · ' +
+                    '<a href="' + base + 'contact.html#quote">Request a quote</a> · ' +
+                    '<a href="' + base + 'llms.txt">llms.txt</a>' +
+                "</p>" +
             "</div>";
     }
 
     function field(label, name, type, required, bare) {
         const req = required ? " required" : "";
-        const auto = name === "name" ? " autocomplete=\"name\"" : (name === "email" ? " autocomplete=\"email\"" : "");
+        const auto = name === "name" ? ' autocomplete="name"' : (name === "email" ? ' autocomplete="email"' : "");
         const control = '<label for="' + name + '">' + label + "</label>" +
             '<input id="' + name + '" name="' + name + '" type="' + type + '"' + req + auto + ">";
         return bare ? control : "<div>" + control + "</div>";
@@ -86,6 +106,14 @@
                 anchor.setAttribute("target", "_blank");
                 anchor.setAttribute("rel", "sponsored noopener noreferrer");
             }
+            anchor.addEventListener("click", function () {
+                trackEvent("woojer_affiliate_click", {
+                    product: key,
+                    source_page: page,
+                    link_text: (anchor.textContent || "").trim(),
+                    destination_url: anchor.getAttribute("href") || ""
+                });
+            });
         });
     }
 
@@ -93,6 +121,10 @@
         btn.addEventListener("click", function () {
             const code = btn.getAttribute("data-copy-code") || "";
             if (!code) return;
+            trackEvent("woojer_coupon_copy", {
+                coupon_code: code,
+                source_page: page
+            });
             const original = btn.textContent;
             function confirmCopy() {
                 btn.textContent = "Copied!";
@@ -177,6 +209,10 @@
         event.preventDefault();
         const data = new FormData(form);
         const offerLabel = select.options[select.selectedIndex].text;
+        trackEvent("quote_request_open", {
+            offer: String(data.get("offer") || ""),
+            source_page: page
+        });
         const body = [
             "Name: " + data.get("name"),
             "Email: " + data.get("email"),
