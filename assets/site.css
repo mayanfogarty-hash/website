@@ -751,17 +751,24 @@ input, select, textarea {
 textarea { min-height: 8rem; resize: vertical; }
 
 #quote,
-#goods-quote {
+#goods-quote,
+#delivery-quote,
+#access-quote,
+#computer-quote,
+#woojer-quote {
     scroll-margin-top: 5.5rem;
 }
 
-.goods-quote-section {
+.goods-quote-section,
+.service-quote-section {
     margin-top: 2rem;
     padding-top: 3rem;
     border-top: 1px solid var(--line);
 }
 
-.goods-quote-section .lede {
+.goods-quote-section .lede,
+.service-quote-section .lede,
+#woojer-quote .lede {
     max-width: 48rem;
     margin-bottom: 1.5rem;
 }

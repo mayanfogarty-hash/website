@@ -696,4 +696,679 @@
             }
         });
     }
+
+    function escapeAttr(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+    }
+
+    function renderOptionList(options) {
+        return options.map(function (opt) {
+            const val = typeof opt === "string" ? opt : opt.value;
+            const label = typeof opt === "string" ? opt : opt.label;
+            return '<option value="' + escapeAttr(val) + '">' + escapeAttr(label) + "</option>";
+        }).join("");
+    }
+
+    function mountServiceForm(cfg) {
+        const container = document.getElementById(cfg.mountId);
+        if (!container) return;
+
+        const fieldsHtml = cfg.fields.map(function (f) {
+            const id = cfg.formKey + "-" + f.name;
+            const wrapClass = f.full ? ' class="full"' : "";
+            const req = f.required ? " required" : "";
+            const placeholder = f.placeholder ? ' placeholder="' + escapeAttr(f.placeholder) + '"' : "";
+            const hint = f.hint ? '<p class="field-hint">' + escapeAttr(f.hint) + "</p>" : "";
+
+            if (f.type === "select") {
+                return "<div" + wrapClass + '><label for="' + id + '" data-field-label="' + f.name + '">' + escapeAttr(f.label) + "</label>" +
+                    '<select id="' + id + '" name="' + f.name + '"' + req + ">" +
+                    renderOptionList(f.options || []) +
+                    "</select>" + hint + "</div>";
+            }
+            if (f.type === "textarea") {
+                return "<div" + wrapClass + '><label for="' + id + '">' + escapeAttr(f.label) + "</label>" +
+                    '<textarea id="' + id + '" name="' + f.name + '"' + req + placeholder + "></textarea>" + hint + "</div>";
+            }
+            const extra = (f.min != null ? ' min="' + f.min + '"' : "") +
+                (f.step != null ? ' step="' + f.step + '"' : "") +
+                (f.value != null ? ' value="' + escapeAttr(f.value) + '"' : "");
+            return "<div" + wrapClass + '><label for="' + id + '">' + escapeAttr(f.label) + "</label>" +
+                '<input id="' + id + '" name="' + f.name + '" type="' + f.type + '"' + req + placeholder + extra + ">" +
+                hint + "</div>";
+        }).join("");
+
+        container.innerHTML =
+            '<form class="quote-form" method="post" action="' + WEB3FORMS_ENDPOINT + '">' +
+                '<input type="hidden" name="access_key" value="' + WEB3FORMS_ACCESS_KEY + '">' +
+                '<input type="hidden" name="from_name" value="Maximize Your Tech Website">' +
+                '<input type="hidden" name="subject" value="' + escapeAttr(cfg.defaultSubject) + '">' +
+                '<input type="hidden" name="redirect" value="' + THANK_YOU_URL + '">' +
+                '<input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" aria-hidden="true">' +
+                '<div class="form-grid">' +
+                    field("Name", "name", "text", true, false) +
+                    field("Email", "email", "email", true, false) +
+                    fieldsHtml +
+                    '<div class="full form-actions">' +
+                        '<button class="button" type="submit">' + escapeAttr(cfg.submitLabel) + "</button>" +
+                        '<p class="form-status" role="status" aria-live="polite" hidden></p>' +
+                    "</div>" +
+                "</div>" +
+            "</form>";
+
+        const form = container.querySelector("form");
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const statusEl = form.querySelector(".form-status");
+        const subjectInput = form.querySelector('input[name="subject"]');
+        const botcheckInput = form.querySelector('input[name="botcheck"]');
+        const primarySelect = cfg.primaryField ? form.querySelector('[name="' + cfg.primaryField + '"]') : null;
+
+        function syncDependents() {
+            if (!primarySelect || !cfg.dependents) return;
+            const spec = cfg.dependents[primarySelect.value];
+            if (!spec) return;
+            Object.keys(spec).forEach(function (fieldName) {
+                const target = form.querySelector('[name="' + fieldName + '"]');
+                if (!target) return;
+                const def = spec[fieldName];
+                const items = Array.isArray(def) ? def : def.options;
+                if (!Array.isArray(def) && def.label) {
+                    const lbl = form.querySelector('[data-field-label="' + fieldName + '"]');
+                    if (lbl) lbl.textContent = def.label;
+                }
+                target.textContent = "";
+                (items || []).forEach(function (item) {
+                    const opt = document.createElement("option");
+                    opt.value = typeof item === "string" ? item : item.value;
+                    opt.textContent = typeof item === "string" ? item : item.label;
+                    target.appendChild(opt);
+                });
+            });
+        }
+
+        if (primarySelect) {
+            const qp = cfg.queryParam ? new URLSearchParams(location.search).get(cfg.queryParam) : null;
+            if (qp) {
+                const match = Array.prototype.some.call(primarySelect.options, function (o) { return o.value === qp; });
+                if (match) primarySelect.value = qp;
+            }
+            syncDependents();
+            primarySelect.addEventListener("change", syncDependents);
+
+            document.querySelectorAll('[data-preset-form="' + cfg.formKey + '"]').forEach(function (trigger) {
+                trigger.addEventListener("click", function () {
+                    const val = trigger.getAttribute("data-preset-value");
+                    if (!val) return;
+                    const match = Array.prototype.some.call(primarySelect.options, function (o) { return o.value === val; });
+                    if (match) {
+                        primarySelect.value = val;
+                        syncDependents();
+                    }
+                });
+            });
+        }
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            if (form.checkValidity && !form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            if (botcheckInput && botcheckInput.checked) {
+                location.assign(base + "request-submitted.html");
+                return;
+            }
+
+            const data = new FormData(form);
+            const nameVal = String(data.get("name") || "").trim();
+            const emailVal = String(data.get("email") || "").trim();
+
+            const values = {};
+            const labels = {};
+            cfg.fields.forEach(function (f) {
+                const raw = String(data.get(f.name) || "").trim();
+                values[f.name] = raw || (f.emptyText || "Not set");
+                if (f.type === "select") {
+                    const el = form.querySelector('[name="' + f.name + '"]');
+                    labels[f.name] = (el && el.options[el.selectedIndex]) ? el.options[el.selectedIndex].text : values[f.name];
+                } else {
+                    labels[f.name] = values[f.name];
+                }
+            });
+
+            const subjectLine = cfg.buildSubject(values, labels);
+            if (subjectInput) subjectInput.value = subjectLine;
+
+            const originalLabel = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending request…";
+            statusEl.hidden = true;
+            statusEl.textContent = "";
+
+            const payload = {
+                access_key: WEB3FORMS_ACCESS_KEY,
+                subject: subjectLine,
+                from_name: "Maximize Your Tech Website",
+                replyto: emailVal,
+                name: nameVal,
+                email: emailVal
+            };
+
+            cfg.fields.forEach(function (f) {
+                const key = f.payloadKey || f.name;
+                payload[key] = f.sendLabel ? labels[f.name] : values[f.name];
+            });
+            payload.source_page = page;
+
+            try {
+                const response = await fetch(WEB3FORMS_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                let result = null;
+                try {
+                    result = await response.json();
+                } catch (e) {}
+
+                if (response.ok && result && result.success === true) {
+                    trackEvent(cfg.eventName, {
+                        primary: primarySelect ? primarySelect.value : "",
+                        source_page: page
+                    });
+                    try {
+                        sessionStorage.setItem("myt_last_quote", JSON.stringify({
+                            name: nameVal,
+                            offer: cfg.buildSummary(values, labels)
+                        }));
+                    } catch (e) {}
+                    location.assign(base + "request-submitted.html");
+                    return;
+                }
+
+                showFormError(statusEl, "We couldn’t send your request right now. Please try again or email");
+            } catch (err) {
+                showFormError(statusEl, "We couldn’t reach the mail service right now. Please check your connection and try again, or email");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalLabel;
+            }
+        });
+    }
+
+    // 1. Tech Delivery & Setup form (delivery.html)
+    mountServiceForm({
+        mountId: "delivery-quote-mount",
+        formKey: "delivery",
+        queryParam: "tier",
+        primaryField: "tier",
+        defaultSubject: "Tech Delivery Quote — Maximize Your Tech",
+        submitLabel: "Send delivery request",
+        eventName: "delivery_quote_request_submit",
+        fields: [
+            {
+                name: "tier",
+                label: "Delivery tier",
+                type: "select",
+                required: true,
+                sendLabel: true,
+                options: [
+                    { value: "standard", label: "Standard delivery ($45 + mileage · up to 55\" TV / electronics)" },
+                    { value: "truck", label: "Truck delivery ($95 + mileage · 55\"+ TV / oversized)" },
+                    { value: "assembly", label: "Onsite assembly & setup ($60/hr)" },
+                    { value: "custom", label: "Multi-store or custom run (Quoted)" }
+                ]
+            },
+            {
+                name: "store",
+                label: "Pickup store / retailer",
+                type: "select",
+                required: true,
+                options: [
+                    "Best Buy",
+                    "Fred Meyer",
+                    "Target",
+                    "Walmart",
+                    "Costco",
+                    "Home Depot",
+                    "Multiple stores",
+                    "Local shop / private pickup / other"
+                ]
+            },
+            {
+                name: "item_size",
+                label: "Item / screen size",
+                type: "select",
+                required: true,
+                options: [
+                    "TV up to 55\"",
+                    "TV 55\"–65\"",
+                    "TV 75\"–85\"+",
+                    "Computer / monitor / desk setup",
+                    "Soundbar / home theater / audio gear",
+                    "Multiple boxes / bulky electronics",
+                    "Other electronics"
+                ]
+            },
+            {
+                name: "onsite_setup",
+                label: "Onsite assembly & setup",
+                type: "select",
+                required: true,
+                options: [
+                    "Drop-off only (no setup needed)",
+                    "Add TV stand assembly & hookup (+$60/hr)",
+                    "Add TV wall mounting & cable routing (+$60/hr)",
+                    "Add PC / desk / peripheral setup (+$60/hr)",
+                    "Add audio / soundbar / console pairing (+$60/hr)"
+                ]
+            },
+            {
+                name: "date_needed",
+                label: "Preferred date (optional)",
+                type: "date"
+            },
+            {
+                name: "destination",
+                label: "Delivery city / address",
+                type: "text",
+                required: true,
+                placeholder: "Philomath, Corvallis, Albany, etc."
+            },
+            {
+                name: "details",
+                payloadKey: "message",
+                label: "Order & pickup details",
+                type: "textarea",
+                required: true,
+                full: true,
+                placeholder: "Store city/location, item model, stairs or entry notes, and whether pickup order is already placed…"
+            }
+        ],
+        buildSubject: function (vals, labels) {
+            return "Tech Delivery — " + labels.tier + " (" + vals.store + ")";
+        },
+        buildSummary: function (vals, labels) {
+            return labels.tier + " · " + vals.item_size;
+        }
+    });
+
+    // 2. Event Access form (access.html)
+    mountServiceForm({
+        mountId: "access-quote-mount",
+        formKey: "access",
+        queryParam: "service",
+        primaryField: "service",
+        defaultSubject: "Event Access Quote — Maximize Your Tech",
+        submitLabel: "Send event access request",
+        eventName: "access_quote_request_submit",
+        fields: [
+            {
+                name: "service",
+                label: "Service",
+                type: "select",
+                required: true,
+                sendLabel: true,
+                options: [
+                    { value: "captions", label: "Live room captions ($60/hr + $0.30/mi)" },
+                    { value: "stream", label: "Live stream (Quoted)" },
+                    { value: "video", label: "Caption a finished video ($0.80/min)" }
+                ]
+            },
+            {
+                name: "format_platform",
+                label: "Display / platform",
+                type: "select",
+                required: true,
+                options: []
+            },
+            {
+                name: "duration",
+                label: "Estimated length",
+                type: "select",
+                required: true,
+                options: []
+            },
+            {
+                name: "extras",
+                label: "Add-ons & delivery",
+                type: "select",
+                required: true,
+                options: []
+            },
+            {
+                name: "event_date",
+                label: "Event date or deadline (optional)",
+                type: "date"
+            },
+            {
+                name: "venue_or_link",
+                label: "Venue location or video link (optional)",
+                type: "text",
+                placeholder: "Venue address & city, or link to finished video file…"
+            },
+            {
+                name: "details",
+                payloadKey: "message",
+                label: "Run of show & setup details",
+                type: "textarea",
+                required: true,
+                full: true,
+                placeholder: "Schedule, room power & screen placement, cameras/speakers, or video notes…"
+            }
+        ],
+        dependents: {
+            captions: {
+                format_platform: {
+                    label: "Room display setup",
+                    options: [
+                        "Room TVs / monitors",
+                        "Projector / wall screen",
+                        "Both TVs & projector",
+                        "Need help planning display setup"
+                    ]
+                },
+                duration: {
+                    label: "Event length",
+                    options: [
+                        "Under 2 hours",
+                        "Half day (2–4 hours)",
+                        "Full day (4–8 hours)",
+                        "Multi-day conference or festival"
+                    ]
+                },
+                extras: {
+                    label: "Additional needs",
+                    options: [
+                        "Room captions only",
+                        "Room captions + live stream",
+                        "Room captions + post-event captioned video"
+                    ]
+                }
+            },
+            stream: {
+                format_platform: {
+                    label: "Streaming platform",
+                    options: [
+                        "YouTube Live",
+                        "Zoom",
+                        "Facebook Live / Twitch",
+                        "Multiple platforms",
+                        "Not sure yet"
+                    ]
+                },
+                duration: {
+                    label: "Broadcast length",
+                    options: [
+                        "Under 2 hours",
+                        "Half day (2–4 hours)",
+                        "Full day (4–8 hours)",
+                        "Multi-day conference or festival"
+                    ]
+                },
+                extras: {
+                    label: "Stream package",
+                    options: [
+                        "Live stream + live captions + recording",
+                        "Live stream + recording (no captions)",
+                        "Remote stream switching",
+                        "Live stream only"
+                    ]
+                }
+            },
+            video: {
+                format_platform: {
+                    label: "Caption format",
+                    options: [
+                        "Burned-in open captions (always visible)",
+                        "Closed captions file (.SRT / .VTT)",
+                        "Both open captions & .SRT / .VTT",
+                        "Not sure yet"
+                    ]
+                },
+                duration: {
+                    label: "Total video length",
+                    options: [
+                        "Under 15 minutes",
+                        "15–60 minutes",
+                        "1–2 hours",
+                        "Over 2 hours / multiple videos"
+                    ]
+                },
+                extras: {
+                    label: "Turnaround",
+                    options: [
+                        "Standard turnaround",
+                        "Rush deadline",
+                        "Multiple videos / series"
+                    ]
+                }
+            }
+        },
+        buildSubject: function (vals, labels) {
+            return "Event Access — " + labels.service + " (" + vals.duration + ")";
+        },
+        buildSummary: function (vals, labels) {
+            return labels.service + " · " + vals.format_platform;
+        }
+    });
+
+    // 3. Computers form (computers.html)
+    mountServiceForm({
+        mountId: "computer-quote-mount",
+        formKey: "computer",
+        queryParam: "tier",
+        primaryField: "tier",
+        defaultSubject: "Computer Quote — Maximize Your Tech",
+        submitLabel: "Send computer request",
+        eventName: "computer_quote_request_submit",
+        fields: [
+            {
+                name: "tier",
+                label: "Build tier or service",
+                type: "select",
+                required: true,
+                sendLabel: true,
+                options: [
+                    { value: "entry", label: "Entry build (Quoted + $100–$200 assembly)" },
+                    { value: "mid", label: "Mid-range build ($1,000–$1,800 + $100–$200 assembly)" },
+                    { value: "high", label: "High-end build (Quoted + $100–$200 assembly)" },
+                    { value: "upgrade", label: "Hardware upgrade ($50–$100+ labor)" }
+                ]
+            },
+            {
+                name: "primary_use",
+                label: "Primary use",
+                type: "select",
+                required: true,
+                options: [
+                    "Everyday work & home office",
+                    "Gaming (1080p / 1440p)",
+                    "High-refresh / 4K gaming or VR",
+                    "Video editing, 3D, or creative workstation",
+                    "Streaming & content creation",
+                    "Speed / storage / GPU upgrade on existing PC"
+                ]
+            },
+            {
+                name: "platform",
+                label: "CPU / GPU preference",
+                type: "select",
+                required: true,
+                options: [
+                    "No preference — recommend best value",
+                    "AMD CPU + NVIDIA GPU",
+                    "AMD CPU + AMD Radeon GPU",
+                    "Intel CPU + NVIDIA GPU",
+                    "Intel CPU + AMD Radeon GPU",
+                    "Upgrading specific part(s) in current PC"
+                ]
+            },
+            {
+                name: "budget",
+                label: "Target budget",
+                type: "select",
+                required: true,
+                options: [
+                    "Not sure yet — quote from parts list",
+                    "Under $500 (upgrade / parts swap)",
+                    "$800–$1,200",
+                    "$1,200–$1,800",
+                    "$1,800–$2,500",
+                    "$2,500+"
+                ]
+            },
+            {
+                name: "parts_status",
+                label: "Parts status",
+                type: "select",
+                required: true,
+                options: [
+                    "Need Maximize Your Tech to source & quote parts",
+                    "I already have some or all parts",
+                    "Upgrading my existing computer"
+                ]
+            },
+            {
+                name: "date_needed",
+                label: "Target date (optional)",
+                type: "date"
+            },
+            {
+                name: "parts_link",
+                label: "Parts list link (optional)",
+                type: "url",
+                full: true,
+                placeholder: "https://pcpartpicker.com/list/…",
+                hint: "If you already started a PCPartPicker list or part link, drop it here."
+            },
+            {
+                name: "details",
+                payloadKey: "message",
+                label: "Build or upgrade details",
+                type: "textarea",
+                required: true,
+                full: true,
+                placeholder: "Games or apps you run, case/color preferences, Wi-Fi/storage needs, or what your current PC struggles with…"
+            }
+        ],
+        buildSubject: function (vals, labels) {
+            return "Computer Quote — " + labels.tier + " (" + vals.budget + ")";
+        },
+        buildSummary: function (vals, labels) {
+            return labels.tier + " · " + vals.primary_use;
+        }
+    });
+
+    // 4. Woojer Haptics form (woojer.html)
+    mountServiceForm({
+        mountId: "woojer-quote-mount",
+        formKey: "woojer",
+        queryParam: "model",
+        primaryField: "product",
+        defaultSubject: "Woojer Quote — Maximize Your Tech",
+        submitLabel: "Send Woojer request",
+        eventName: "woojer_quote_request_submit",
+        fields: [
+            {
+                name: "product",
+                label: "Woojer model",
+                type: "select",
+                required: true,
+                sendLabel: true,
+                options: [
+                    { value: "vest4", label: "Woojer Vest 4 — Core Black ($479 MSRP)" },
+                    { value: "vest4-meta", label: "Woojer Vest 4 — Made for Meta White ($499 MSRP)" },
+                    { value: "strap4", label: "Woojer Strap 4 — Core Black / Special Edition ($169 MSRP)" },
+                    { value: "mat", label: "Woojer MAT — 6 zones ($999 MSRP)" },
+                    { value: "mat-plus", label: "Woojer MAT Plus — 6 zones + 3-layer foam ($1,490 MSRP)" },
+                    { value: "mat-pro", label: "Woojer MAT Pro — 12 zones + built-in speakers ($2,990 MSRP)" },
+                    { value: "mixed", label: "Mixed lineup / multiple models" }
+                ]
+            },
+            {
+                name: "order_type",
+                label: "Order type",
+                type: "select",
+                required: true,
+                options: [
+                    "Single unit + local setup / advice",
+                    "Multi-unit bulk order",
+                    "Accessibility program / school / venue",
+                    "Local Willamette Valley delivery & hands-on pairing"
+                ]
+            },
+            {
+                name: "quantity",
+                label: "Quantity",
+                type: "number",
+                min: 1,
+                step: 1,
+                value: "1"
+            },
+            {
+                name: "devices",
+                label: "Primary setup / devices",
+                type: "select",
+                required: true,
+                options: [
+                    "PC / gaming rig",
+                    "Console (PlayStation / Xbox / Switch)",
+                    "VR headset (Meta Quest / PCVR)",
+                    "Phone / music / everyday listening",
+                    "TV / home theater / room audio",
+                    "Wellness / meditation / recovery",
+                    "Accessibility / community event demo"
+                ]
+            },
+            {
+                name: "local_setup",
+                label: "Local delivery or setup",
+                type: "select",
+                required: true,
+                options: [
+                    "Quote / purchase only",
+                    "Add local Willamette Valley delivery & pairing",
+                    "Need advice on wired vs. Bluetooth setup"
+                ]
+            },
+            {
+                name: "date_needed",
+                label: "Date needed (optional)",
+                type: "date"
+            },
+            {
+                name: "location",
+                label: "Location (city / state)",
+                type: "text",
+                full: true,
+                placeholder: "Philomath, Corvallis, Portland, or shipping ZIP…"
+            },
+            {
+                name: "details",
+                payloadKey: "message",
+                label: "Order or setup details",
+                type: "textarea",
+                required: true,
+                full: true,
+                placeholder: "Units/editions needed, headphones or audio gear you want to pair, or event/program timeline…"
+            }
+        ],
+        buildSubject: function (vals, labels) {
+            return "Woojer Quote — " + labels.product + " (Qty " + vals.quantity + ")";
+        },
+        buildSummary: function (vals, labels) {
+            return labels.product + " · Qty " + vals.quantity;
+        }
+    });
 })();

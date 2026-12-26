@@ -85,7 +85,7 @@
             <div class="offer-buy">
                 <p class="price">$45<span> + mileage</span></p>
                 <p class="fine">Base fee includes pickup and local drop-off in Philomath / Corvallis area. Additional mileage quoted.</p>
-                <a class="button" href="contact.html?offer=delivery#quote">Request this</a>
+                <a class="button" href="#delivery-quote" data-preset-form="delivery" data-preset-value="standard">Request this</a>
             </div>
         </article>
 
@@ -103,7 +103,7 @@
             <div class="offer-buy">
                 <p class="price">$95<span> + mileage</span></p>
                 <p class="fine">Quoted based on store location, screen dimensions, and destination.</p>
-                <a class="button" href="contact.html?offer=delivery#quote">Request this</a>
+                <a class="button" href="#delivery-quote" data-preset-form="delivery" data-preset-value="truck">Request this</a>
             </div>
         </article>
 
@@ -121,7 +121,7 @@
             <div class="offer-buy">
                 <p class="price">$60<span> / hour</span></p>
                 <p class="fine">Published shop tech rate, billed in 30-minute increments after the first hour.</p>
-                <a class="button" href="contact.html?offer=delivery#quote">Request this</a>
+                <a class="button" href="#delivery-quote" data-preset-form="delivery" data-preset-value="assembly">Request this</a>
             </div>
         </article>
 
@@ -134,11 +134,21 @@
             <div class="offer-buy">
                 <p class="price">Quoted</p>
                 <p class="fine">Calculated from total distance, stops, and vehicle tier.</p>
-                <a class="button" href="contact.html?offer=delivery#quote">Request this</a>
+                <a class="button" href="#delivery-quote" data-preset-form="delivery" data-preset-value="custom">Request this</a>
             </div>
         </article>
 
-        <p>Looking for a custom computer build or upgrade instead? <a class="text-link" href="computers.html">See computer builds</a>.</p>
+        <section id="delivery-quote" class="service-quote-section" aria-labelledby="delivery-quote-heading">
+            <p class="kicker">Schedule &amp; Quote</p>
+            <h2 id="delivery-quote-heading">Request a tech delivery or setup quote</h2>
+            <p class="lede">Pick your delivery tier, store, item size, and whether you need onsite setup. Your request goes straight to mayan.fogarty@maximizeyourtech.com — no email app needed.</p>
+            <div id="delivery-quote-mount"></div>
+            <noscript>
+                <p><a href="mailto:mayan.fogarty@maximizeyourtech.com">Email mayan.fogarty@maximizeyourtech.com</a></p>
+            </noscript>
+        </section>
+
+        <p style="margin-top: 2rem;">Looking for a custom computer build or upgrade instead? <a class="text-link" href="computers.html">See computer builds</a>.</p>
     </main>
     <footer id="site-footer" class="site-footer"></footer>
     <script src="assets/site.js"></script>
