@@ -750,6 +750,75 @@ input, select, textarea {
 
 textarea { min-height: 8rem; resize: vertical; }
 
+#quote,
+#goods-quote {
+    scroll-margin-top: 5.5rem;
+}
+
+.goods-quote-section {
+    margin-top: 2rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--line);
+}
+
+.goods-quote-section .lede {
+    max-width: 48rem;
+    margin-bottom: 1.5rem;
+}
+
+.field-hint {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.file-input-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+input[type="file"] {
+    flex: 1 1 18rem;
+    padding: 0.55rem 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 0.85rem;
+    padding: 0.45rem 0.85rem;
+    background: var(--bg-raise);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+    border-color: var(--bulb);
+    color: var(--bulb);
+}
+
+.file-clear {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 0.65rem 0.9rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.file-clear:hover {
+    color: var(--ink);
+    border-color: rgba(246, 241, 231, 0.36);
+}
+
 .hp-field {
     display: none;
 }
