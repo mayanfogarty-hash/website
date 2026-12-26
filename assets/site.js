@@ -109,7 +109,7 @@
                 "</div>" +
             "</div>" +
             '<div class="site-footer-note">' +
-                '<p class="fine">Privacy &amp; affiliate disclosure: This site uses Google Tag to measure traffic and earns commissions on qualifying Woojer affiliate purchases at no extra cost to you. Quote forms open your email client and do not store data on this site.</p>' +
+                '<p class="fine">Privacy &amp; affiliate disclosure: This site uses Google Tag to measure traffic and earns commissions on qualifying Woojer affiliate purchases at no extra cost to you. Quote forms send your request directly to the shop via FormSubmit and are not stored in a database on this site.</p>' +
                 '<p class="site-footer-links">' +
                     '<a href="' + base + 'woojer.html">Woojer haptics</a> · ' +
                     '<a href="' + base + 'contact.html#quote">Request a quote</a> · ' +
@@ -196,11 +196,42 @@
         });
     });
 
+    const submittedSummary = document.getElementById("submitted-summary");
+    if (submittedSummary) {
+        try {
+            const raw = sessionStorage.getItem("myt_last_quote");
+            if (raw) {
+                const saved = JSON.parse(raw);
+                if (saved && (saved.name || saved.offer)) {
+                    const parts = [];
+                    parts.push(saved.name ? "Thanks, " + saved.name + " —" : "Thanks —");
+                    parts.push(
+                        saved.offer
+                            ? "we’ve received your request for " + saved.offer + "."
+                            : "we’ve received your request."
+                    );
+                    submittedSummary.textContent = parts.join(" ");
+                    submittedSummary.hidden = false;
+                }
+            }
+        } catch (e) {}
+    }
+
     const mount = document.getElementById("quote-mount");
     if (!mount) return;
 
+    const BUSINESS_EMAIL = "mayan.fogarty@maximizeyourtech.com";
+    const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/" + BUSINESS_EMAIL;
+    const FORMSUBMIT_AJAX_ENDPOINT = "https://formsubmit.co/ajax/" + BUSINESS_EMAIL;
+    const THANK_YOU_URL = "https://maximizeyourtech.com/request-submitted.html";
+
     mount.innerHTML =
-        '<form class="quote-form" method="post" action="mailto:mayan.fogarty@maximizeyourtech.com" enctype="text/plain">' +
+        '<form class="quote-form" method="post" action="' + FORMSUBMIT_ENDPOINT + '">' +
+            '<input type="hidden" name="_subject" value="Quote request — Maximize Your Tech">' +
+            '<input type="hidden" name="_template" value="table">' +
+            '<input type="hidden" name="_captcha" value="false">' +
+            '<input type="hidden" name="_next" value="' + THANK_YOU_URL + '">' +
+            '<input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">' +
             '<div class="form-grid">' +
                 field("Name", "name", "text", true, false) +
                 field("Email", "email", "email", true, false) +
@@ -222,12 +253,19 @@
                 '<div class="full">' + field("Place", "place", "text", false, true) + "</div>" +
                 '<div class="full"><label for="details">What you need</label>' +
                     '<textarea id="details" name="details" required></textarea></div>' +
-                '<div class="full"><button class="button" type="submit">Open the email</button></div>' +
+                '<div class="full form-actions">' +
+                    '<button class="button" type="submit">Send request</button>' +
+                    '<p class="form-status" role="status" aria-live="polite" hidden></p>' +
+                "</div>" +
             "</div>" +
         "</form>";
 
     const form = mount.querySelector("form");
     const select = form.querySelector("[name=offer]");
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const statusEl = form.querySelector(".form-status");
+    const subjectInput = form.querySelector('input[name="_subject"]');
+
     const allowed = {
         delivery: true,
         captions: true,
@@ -244,25 +282,104 @@
     const requested = new URLSearchParams(location.search).get("offer");
     if (requested && allowed[requested]) select.value = requested;
 
-    form.addEventListener("submit", function (event) {
+    function showError(messageText) {
+        statusEl.className = "form-status is-error";
+        statusEl.textContent = "";
+        statusEl.appendChild(document.createTextNode(messageText + " "));
+        const link = document.createElement("a");
+        link.href = "mailto:" + BUSINESS_EMAIL;
+        link.textContent = BUSINESS_EMAIL;
+        statusEl.appendChild(link);
+        statusEl.appendChild(document.createTextNode("."));
+        statusEl.hidden = false;
+    }
+
+    form.addEventListener("submit", async function (event) {
         event.preventDefault();
+
+        if (form.checkValidity && !form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
         const data = new FormData(form);
-        const offerLabel = select.options[select.selectedIndex].text;
-        trackEvent("quote_request_open", {
-            offer: String(data.get("offer") || ""),
-            source_page: page
-        });
-        const body = [
-            "Name: " + data.get("name"),
-            "Email: " + data.get("email"),
-            "Offer: " + offerLabel,
-            "Date needed: " + (data.get("date") || "not set"),
-            "Place: " + (data.get("place") || "not set"),
-            "",
-            String(data.get("details") || "")
-        ].join("\n");
-        location.href = "mailto:mayan.fogarty@maximizeyourtech.com?subject=" +
-            encodeURIComponent("Quote — " + offerLabel) +
-            "&body=" + encodeURIComponent(body);
+        if (String(data.get("_honey") || "").trim() !== "") {
+            location.assign(base + "request-submitted.html");
+            return;
+        }
+
+        const nameVal = String(data.get("name") || "").trim();
+        const emailVal = String(data.get("email") || "").trim();
+        const offerValue = String(data.get("offer") || "");
+        const offerLabel = select.options[select.selectedIndex]
+            ? select.options[select.selectedIndex].text
+            : offerValue;
+        const subjectLine = "Quote — " + offerLabel;
+
+        if (subjectInput) subjectInput.value = subjectLine;
+
+        const originalLabel = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending request…";
+        statusEl.hidden = true;
+        statusEl.textContent = "";
+
+        const payload = {
+            name: nameVal,
+            email: emailVal,
+            _replyto: emailVal,
+            offer: offerLabel,
+            date_needed: String(data.get("date") || "").trim() || "Not set",
+            place: String(data.get("place") || "").trim() || "Not set",
+            details: String(data.get("details") || "").trim(),
+            source_page: page,
+            _subject: subjectLine,
+            _template: "table",
+            _captcha: "false",
+            _honey: ""
+        };
+
+        try {
+            const response = await fetch(FORMSUBMIT_AJAX_ENDPOINT, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            let result = null;
+            try {
+                result = await response.json();
+            } catch (e) {}
+
+            const ok = response.ok && result && (result.success === true || result.success === "true");
+            if (ok) {
+                trackEvent("quote_request_submit", {
+                    offer: offerValue,
+                    source_page: page
+                });
+                try {
+                    sessionStorage.setItem("myt_last_quote", JSON.stringify({
+                        name: nameVal,
+                        offer: offerLabel
+                    }));
+                } catch (e) {}
+                location.assign(base + "request-submitted.html");
+                return;
+            }
+
+            if (result && typeof result.message === "string" && /activat/i.test(result.message)) {
+                showError("This form needs one-time email activation first. Check the inbox for the FormSubmit confirmation link, or email");
+            } else {
+                showError("We couldn’t send your request right now. Please try again or email");
+            }
+        } catch (err) {
+            showError("We couldn’t reach the mail service right now. Please check your connection and try again, or email");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+        }
     });
 })();
