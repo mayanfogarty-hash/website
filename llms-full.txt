@@ -59,4 +59,4 @@ Deaf-owned shop based in Philomath, Oregon. Provides local tech and electronics 
 
 ## 6. Quote Submission & Ordering
 Quotes can be requested directly via email or through the web interface at `https://maximizeyourtech.com/contact.html#quote`.
-Quote form submissions are sent directly to `mayan.fogarty@maximizeyourtech.com` via FormSubmit without opening a local email client.
+Quote form submissions are sent directly to `mayan.fogarty@maximizeyourtech.com` via Web3Forms without opening a local email client.

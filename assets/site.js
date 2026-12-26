@@ -109,7 +109,7 @@
                 "</div>" +
             "</div>" +
             '<div class="site-footer-note">' +
-                '<p class="fine">Privacy &amp; affiliate disclosure: This site uses Google Tag to measure traffic and earns commissions on qualifying Woojer affiliate purchases at no extra cost to you. Quote forms send your request directly to the shop via FormSubmit and are not stored in a database on this site.</p>' +
+                '<p class="fine">Privacy &amp; affiliate disclosure: This site uses Google Tag to measure traffic and earns commissions on qualifying Woojer affiliate purchases at no extra cost to you. Quote forms send your request directly to the shop via Web3Forms and are not stored in a database on this site.</p>' +
                 '<p class="site-footer-links">' +
                     '<a href="' + base + 'woojer.html">Woojer haptics</a> · ' +
                     '<a href="' + base + 'contact.html#quote">Request a quote</a> · ' +
@@ -221,17 +221,17 @@
     if (!mount) return;
 
     const BUSINESS_EMAIL = "mayan.fogarty@maximizeyourtech.com";
-    const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/" + BUSINESS_EMAIL;
-    const FORMSUBMIT_AJAX_ENDPOINT = "https://formsubmit.co/ajax/" + BUSINESS_EMAIL;
+    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+    const WEB3FORMS_ACCESS_KEY = "aedc6cba-697d-4996-bf6c-74a3c98ac987";
     const THANK_YOU_URL = "https://maximizeyourtech.com/request-submitted.html";
 
     mount.innerHTML =
-        '<form class="quote-form" method="post" action="' + FORMSUBMIT_ENDPOINT + '">' +
-            '<input type="hidden" name="_subject" value="Quote request — Maximize Your Tech">' +
-            '<input type="hidden" name="_template" value="table">' +
-            '<input type="hidden" name="_captcha" value="false">' +
-            '<input type="hidden" name="_next" value="' + THANK_YOU_URL + '">' +
-            '<input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+        '<form class="quote-form" method="post" action="' + WEB3FORMS_ENDPOINT + '">' +
+            '<input type="hidden" name="access_key" value="' + WEB3FORMS_ACCESS_KEY + '">' +
+            '<input type="hidden" name="from_name" value="Maximize Your Tech Website">' +
+            '<input type="hidden" name="subject" value="Quote request — Maximize Your Tech">' +
+            '<input type="hidden" name="redirect" value="' + THANK_YOU_URL + '">' +
+            '<input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" aria-hidden="true">' +
             '<div class="form-grid">' +
                 field("Name", "name", "text", true, false) +
                 field("Email", "email", "email", true, false) +
@@ -264,7 +264,8 @@
     const select = form.querySelector("[name=offer]");
     const submitBtn = form.querySelector('button[type="submit"]');
     const statusEl = form.querySelector(".form-status");
-    const subjectInput = form.querySelector('input[name="_subject"]');
+    const subjectInput = form.querySelector('input[name="subject"]');
+    const botcheckInput = form.querySelector('input[name="botcheck"]');
 
     const allowed = {
         delivery: true,
@@ -302,12 +303,12 @@
             return;
         }
 
-        const data = new FormData(form);
-        if (String(data.get("_honey") || "").trim() !== "") {
+        if (botcheckInput && botcheckInput.checked) {
             location.assign(base + "request-submitted.html");
             return;
         }
 
+        const data = new FormData(form);
         const nameVal = String(data.get("name") || "").trim();
         const emailVal = String(data.get("email") || "").trim();
         const offerValue = String(data.get("offer") || "");
@@ -325,22 +326,21 @@
         statusEl.textContent = "";
 
         const payload = {
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: subjectLine,
+            from_name: "Maximize Your Tech Website",
+            replyto: emailVal,
             name: nameVal,
             email: emailVal,
-            _replyto: emailVal,
             offer: offerLabel,
             date_needed: String(data.get("date") || "").trim() || "Not set",
             place: String(data.get("place") || "").trim() || "Not set",
-            details: String(data.get("details") || "").trim(),
-            source_page: page,
-            _subject: subjectLine,
-            _template: "table",
-            _captcha: "false",
-            _honey: ""
+            message: String(data.get("details") || "").trim(),
+            source_page: page
         };
 
         try {
-            const response = await fetch(FORMSUBMIT_AJAX_ENDPOINT, {
+            const response = await fetch(WEB3FORMS_ENDPOINT, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -354,8 +354,7 @@
                 result = await response.json();
             } catch (e) {}
 
-            const ok = response.ok && result && (result.success === true || result.success === "true");
-            if (ok) {
+            if (response.ok && result && result.success === true) {
                 trackEvent("quote_request_submit", {
                     offer: offerValue,
                     source_page: page
@@ -370,11 +369,7 @@
                 return;
             }
 
-            if (result && typeof result.message === "string" && /activat/i.test(result.message)) {
-                showError("This form needs one-time email activation first. Check the inbox for the FormSubmit confirmation link, or email");
-            } else {
-                showError("We couldn’t send your request right now. Please try again or email");
-            }
+            showError("We couldn’t send your request right now. Please try again or email");
         } catch (err) {
             showError("We couldn’t reach the mail service right now. Please check your connection and try again, or email");
         } finally {
