@@ -17,7 +17,7 @@ Deaf-owned shop based in Philomath, Oregon. Provides local tech and electronics 
 - **Service Area**: Philomath, Corvallis, Albany, Lebanon, Salem, and surrounding Willamette Valley communities.
 - **Tiers & Pricing**:
   - **Standard Delivery**: $45 base + mileage. Covers electronics, monitors, PC desktops, audio equipment, and TVs up to 55 inches fitting a standard cargo vehicle.
-  - **Truck Delivery**: $95 base + mileage. Required for TVs 55" and above (65", 75", 85"+), large sound systems, server racks, heavy displays, or multi-box bulk pickups.
+  - **Truck Delivery**: $95 base + mileage. Required for TVs over 55" (65", 75", 85"+), large sound systems, server racks, heavy displays, or multi-box bulk pickups.
   - **Onsite Assembly & Setup**: $60 / hour (1-hour minimum, billed in 30-min increments). Includes TV wall-mounting, TV stand setup, unboxing, cable routing, audio/soundbar wiring, and Wi-Fi / input pairing.
   - **Multi-Store Custom Runs**: Quoted based on number of stops and vehicle requirements.
 

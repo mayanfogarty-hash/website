@@ -220,9 +220,10 @@
     const BUSINESS_EMAIL = "mayan.fogarty@maximizeyourtech.com";
     const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
     const WEB3FORMS_ACCESS_KEY = "aedc6cba-697d-4996-bf6c-74a3c98ac987";
-    // Optional: set a separate file-upload endpoint (e.g. Forminit or Basin) for free direct file attachments.
-    // Defaults to Web3Forms (supports direct file attachments on Web3Forms Pro).
+    // Optional: set a separate file-upload endpoint (e.g. Forminit or Basin) for free direct file attachments,
+    // or upgrade Web3Forms to Pro, then flip ENABLE_DIRECT_FILE_UPLOAD to true.
     const FILE_UPLOAD_ENDPOINT = WEB3FORMS_ENDPOINT;
+    const ENABLE_DIRECT_FILE_UPLOAD = false;
     const THANK_YOU_URL = "https://maximizeyourtech.com/request-submitted.html";
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
@@ -262,6 +263,7 @@
 
     function renderFieldsHtml(fields, prefix) {
         return fields.map(function (f) {
+            if (f.type === "file" && !ENABLE_DIRECT_FILE_UPLOAD) return "";
             const id = prefix + "-" + f.name;
             const wrapClass = f.full ? ' class="full"' : "";
             const req = f.required ? " required" : "";
@@ -578,8 +580,9 @@
                     name: "file_link",
                     label: "Design / file link (optional)",
                     type: "url",
-                    placeholder: "https://drive.google.com/… or Printables link",
-                    hint: "Great for large 3D models or shared artwork folders."
+                    full: true,
+                    placeholder: "https://drive.google.com/… or Dropbox / Printables link",
+                    hint: "Paste a Google Drive, Dropbox, iCloud, or Printables link — or reply with your artwork/3D file once we confirm."
                 },
                 {
                     name: "attachment",
@@ -675,7 +678,7 @@
                     sendLabel: true,
                     options: [
                         { value: "standard", label: "Standard delivery ($45 + mileage · up to 55\" TV / electronics)" },
-                        { value: "truck", label: "Truck delivery ($95 + mileage · 55\"+ TV / oversized)" },
+                        { value: "truck", label: "Truck delivery ($95 + mileage · over 55\" TV / oversized)" },
                         { value: "assembly", label: "Onsite assembly & setup ($60/hr)" },
                         { value: "custom", label: "Multi-store or custom run (Quoted)" }
                     ]
@@ -703,7 +706,7 @@
                     required: true,
                     options: [
                         "TV up to 55\"",
-                        "TV 55\"–65\"",
+                        "TV 56\"–65\"",
                         "TV 75\"–85\"+",
                         "Computer / monitor / desk setup",
                         "Soundbar / home theater / audio gear",
@@ -752,6 +755,7 @@
                     name: "order_number",
                     label: "Store location or pickup order # (optional)",
                     type: "text",
+                    full: true,
                     placeholder: "e.g. Salem Best Buy · Order #12345"
                 },
                 {
@@ -838,8 +842,7 @@
                     name: "venue_or_link",
                     label: "Venue address or video share link (optional)",
                     type: "text",
-                    full: true,
-                    placeholder: "Venue address & city, or Google Drive / Dropbox link to your video…"
+                    placeholder: "Venue address & city, or Google Drive / Dropbox link…"
                 },
                 {
                     name: "attachment",
@@ -1079,9 +1082,8 @@
                     name: "parts_link",
                     label: "Parts list link (optional)",
                     type: "url",
-                    full: true,
                     placeholder: "https://pcpartpicker.com/list/…",
-                    hint: "If you already started a PCPartPicker list or part link, drop it here."
+                    hint: "Drop a PCPartPicker or part link if you have one."
                 },
                 {
                     name: "attachment",
@@ -1288,6 +1290,7 @@
                     name: "location",
                     label: "Location (city / state)",
                     type: "text",
+                    full: true,
                     placeholder: "Philomath, Corvallis, Portland, or shipping ZIP…"
                 },
                 {
