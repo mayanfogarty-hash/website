@@ -1469,14 +1469,14 @@
                     full: true,
                     sendLabel: true,
                     options: [
-                        { value: "vest4", label: "Woojer Vest 4 — Core Black ($479 MSRP)" },
-                        { value: "vest4-meta", label: "Woojer Vest 4 — Made for Meta White ($499 MSRP)" },
-                        { value: "strap4", label: "Woojer Strap 4 — Core Black ($169 MSRP)" },
-                        { value: "strap4-cod", label: "Woojer Strap 4 — Call of Duty: Black Ops 7 ($169 MSRP)" },
-                        { value: "strap4-fortnite", label: "Woojer Strap 4 — Fortnite Edition ($169 MSRP)" },
-                        { value: "mat", label: "Woojer MAT — 6 zones ($999 MSRP)" },
-                        { value: "mat-plus", label: "Woojer MAT Plus — 6 zones + 3-layer foam ($1,490 MSRP)" },
-                        { value: "mat-pro", label: "Woojer MAT Pro — 12 zones + built-in speakers ($2,990 MSRP)" },
+                        { value: "vest4", label: "Woojer Vest 4 — Core Black ($319 sale / $479 MSRP)" },
+                        { value: "vest4-meta", label: "Woojer Vest 4 — Made for Meta White ($329 sale / $499 MSRP)" },
+                        { value: "strap4", label: "Woojer Strap 4 — Core Black ($109 sale / $169 MSRP)" },
+                        { value: "strap4-cod", label: "Woojer Strap 4 — Call of Duty: Black Ops 7 ($109 sale / $169 MSRP)" },
+                        { value: "strap4-fortnite", label: "Woojer Strap 4 — Fortnite Edition ($109 sale / $169 MSRP)" },
+                        { value: "mat", label: "Woojer MAT — 6 zones ($799 sale / $999 MSRP)" },
+                        { value: "mat-plus", label: "Woojer MAT Plus — 6 zones + 3-layer foam ($1,192 sale / $1,490 MSRP)" },
+                        { value: "mat-pro", label: "Woojer MAT Pro — 12 zones + built-in speakers ($2,392 sale / $2,990 MSRP)" },
                         { value: "mixed", label: "Mixed lineup / multiple models" }
                     ]
                 },
