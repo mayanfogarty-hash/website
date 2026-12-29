@@ -3,18 +3,19 @@
 Deaf-owned shop based in Philomath, Oregon. Provides local tech and electronics delivery, onsite mounting and assembly, event access (captions and streaming), custom fabrication (vinyl, 3D printing, engraving), and custom computer systems.
 
 ## Contact Information
-- Address: 560 Mc Call Way, Philomath, OR, USA
-- Email: mayan.fogarty@maximizeyourtech.com
+- Address: 560 Mc Call Way, Philomath, OR 97370, USA
+- Preferred Contact: DM or email is best
+- Email: Mayan.Fogarty@maximizeyourtech.com
 - Website: https://maximizeyourtech.com/
-- Social: Facebook (https://www.facebook.com/profile.php?id=61580346520121), Instagram (`@maximizeyourtech`, https://www.instagram.com/maximizeyourtech/), Threads (`@maximizeyourtech`, https://www.threads.com/@maximizeyourtech)
-- Hours: Mon–Thu 9:00 AM – 3:00 PM, Fri 9:00 AM – 12:00 PM PST. Closed Sat–Sun.
+- Direct Messages & Social: Instagram DM (https://ig.me/m/maximizeyourtech), Facebook Messenger (https://m.me/61580346520121), Facebook (https://www.facebook.com/profile.php?id=61580346520121), Threads (`@maximizeyourtech`, https://www.threads.com/@maximizeyourtech)
+- Hours: Mon–Thu 9:00 AM – 3:00 PM, Fri 9:00 AM – 12:00 PM PST. Closed Sat–Sun. Messages sent after hours or on weekends are answered the next business morning; after-hours events and deliveries can be scheduled in advance.
 
 ---
 
 ## 1. Tech & Electronics Delivery (`delivery.html`)
 - **Concept**: Like an on-demand courier specialized exclusively in electronics, pickup from major retail stores or regional shops directly to homes or offices, with optional white-glove unboxing, mounting, and setup.
 - **Participating Retailers**: Best Buy, Fred Meyer, Target, Walmart, Home Depot, Costco, and any local tech store.
-- **Service Area**: Philomath, Corvallis, Albany, Lebanon, Salem, and surrounding Willamette Valley communities.
+- **Service Area**: Philomath, Corvallis, Albany, and the Willamette Valley.
 - **Tiers & Pricing**:
   - **Standard Delivery**: $45 base + mileage. Covers electronics, monitors, PC desktops, audio equipment, and TVs up to 55 inches fitting a standard cargo vehicle.
   - **Truck Delivery**: $95 base + mileage. Required for TVs over 55" (65", 75", 85"+), large sound systems, server racks, heavy displays, or multi-box bulk pickups.
@@ -24,22 +25,24 @@ Deaf-owned shop based in Philomath, Oregon. Provides local tech and electronics 
 ---
 
 ## 2. Event Access Services (`access.html`)
-- **Room Captions**: Live verbatim or edited captioning projected onto TVs or screens in the room for conferences, festivals, and meetings. Rate: from $60 / hour.
-- **Live Streams**: Multi-camera switching, audio feeds, live captions overlaid, and clean output streamed to YouTube, Zoom, or Twitch with full archive recording. Rate: from $60 / hour.
-- **Finished Video Captioning**: Post-production open or closed captions synced to video files so content is completely accessible. Rate: $0.80 / minute of video.
+- **Service Area**: Philomath, Corvallis, Albany, the Willamette Valley, and Portland (plus remote streams and finished video captioning anywhere).
+- **Room Captions**: Automated live speech-to-text captions displayed on room TVs or projected screens (accuracy depends on a clean microphone or PA audio feed and clear speaking). Rate: $60 / hour + $0.30 / mile.
+- **Live Streams**: Multi-camera switching, audio feeds, optional live captions, and clean output streamed to YouTube, Zoom, or Twitch with full archive recording. Quoted from the run of show.
+- **Finished Video Captioning**: Post-production open or closed captions (.SRT/.VTT) reviewed and edited for accuracy before delivery. Rate: $0.80 / minute of video.
 
 ---
 
 ## 3. Custom Computer Systems & Hardware (`computers.html`)
-- **Entry Build**: Quoted from parts list. AMD Ryzen 5 7600 / Intel Core i5-12400F, Radeon RX 7700 XT/7800 XT or RTX 4060/4070, 16–32GB DDR5-6000 CL30, 1TB Gen 4 NVMe SSD, 650–750W 80+ Gold. Assembly fee: $100–$200.
+- **Parts lists checked**: Dec 29, 2026 (exact quotes follow current retail parts pricing).
+- **Entry Build**: From $650 (quoted from parts list) + assembly ($100–$200). AMD Ryzen 5 7600 / Intel Core i5-12400F, Radeon RX 7700 XT/7800 XT or RTX 4060/4070, 16–32GB DDR5-6000 CL30, 1TB Gen 4 NVMe SSD, 650–750W 80+ Gold.
 - **Mid-Range Build**: $1,000–$1,800 + assembly ($100–$200). AMD Ryzen 5 7600X or Intel Core Ultra 7, NVIDIA RTX 5060/5070 or AMD RX 9070 XT, 32GB DDR5-6000+, 1–2TB Gen 4 NVMe SSD, liquid cooling.
-- **High-End Build**: Quoted from parts list. AMD Ryzen 9 9950X3D or Intel Core i9, NVIDIA RTX 5090 / RX 9000, 32GB+ DDR5, 2TB+ Gen 5 NVMe, 850–1000W+ Gold/Platinum. Assembly fee: $100–$200.
+- **High-End Build**: Quoted from parts list + assembly ($100–$200). AMD Ryzen 9 9950X3D or Intel Core i9, NVIDIA RTX 5090 / RX 9000, 32GB+ DDR5, 2TB+ Gen 5 NVMe, 850–1000W+ Gold/Platinum.
 - **Hardware Upgrades**: Swapping components in existing rigs. Labor is $50–$100+ depending on part.
 
 ---
 
 ## 4. Woojer Haptic Audio Lineup (`woojer.html`)
-- **Partner Model**: Maximize Your Tech is a Woojer affiliate partner (direct store purchases earn the shop a commission at no extra cost; visitors save 10% at Woojer checkout with coupon code `MaximizeYourTech`) and also quotes multi-unit bulk orders and local Willamette Valley setup.
+- **Partner Model**: Maximize Your Tech is a Woojer affiliate partner (direct store purchases earn the shop a commission at no extra cost; visitors save 10% at Woojer checkout with coupon code `MaximizeYourTech`) and also quotes multi-unit bulk orders and local delivery/setup across Philomath, Corvallis, Albany, and the Willamette Valley.
 - **Woojer Vest 4** (regular MSRP $479; Made for Meta white edition $499): Six OSCI TRX2 torso transducers (1–250 Hz), up to 10-hour battery, Bluetooth 5, 3.5 mm line-in, USB-C digital audio.
 - **Woojer Strap 4** (regular MSRP $169): Compact 240 g wearable with one OSCI TRX2 transducer for chest, waist, or spine wear; up to 10-hour battery; Core Black plus Call of Duty: Black Ops 7 and Fortnite editions.
 - **Woojer Mat Family** (75 × 30 in full-body folding mats, 1–250 Hz, HSA/FSA eligible via Woojer):
@@ -58,5 +61,5 @@ Deaf-owned shop based in Philomath, Oregon. Provides local tech and electronics 
 ---
 
 ## 6. Quote Submission & Ordering
-Quotes can be requested directly via email or through the web interface at `https://maximizeyourtech.com/contact.html#quote`.
-Quote form submissions are sent directly to `mayan.fogarty@maximizeyourtech.com` via Web3Forms without opening a local email client.
+Quotes can be requested via Instagram DM, Facebook Messenger, email, or through the web form at `https://maximizeyourtech.com/contact.html#quote` (also reachable at `/quote.html`).
+Quote form submissions are sent directly to `Mayan.Fogarty@maximizeyourtech.com` via Web3Forms without opening a local email client.

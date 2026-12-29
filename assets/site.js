@@ -1,13 +1,20 @@
 (function () {
-    // Woojer affiliate links.
-    // `default` applies to every Woojer affiliate CTA; fill any product key to override individually.
+    // Woojer affiliate deep links (all include the shop's affiliate query string).
     const WOOJER_AFFILIATE = {
         default: "https://www.woojer.com/?ref=mqmovqwq&utm_medium=affiliate&utm_source=mqmovqwq",
-        vest4: "",
-        vest4Meta: "",
-        strap4: "",
-        mat: ""
+        vest4: "https://play.woojer.com/products/vest-4?ref=mqmovqwq&utm_medium=affiliate&utm_source=mqmovqwq",
+        vest4Meta: "https://play.woojer.com/products/made-for-meta-vest-4?ref=mqmovqwq&utm_medium=affiliate&utm_source=mqmovqwq",
+        strap4: "https://play.woojer.com/products/strap-4?ref=mqmovqwq&utm_medium=affiliate&utm_source=mqmovqwq",
+        strap4Cod: "https://play.woojer.com/products/cod-strap-4-tactical-immersion?ref=mqmovqwq&utm_medium=affiliate&utm_source=mqmovqwq",
+        mat: "https://wellness.woojer.com/pages/buy-mat?ref=mqmovqwq&utm_medium=affiliate&utm_source=mqmovqwq",
+        matPlus: "https://wellness.woojer.com/pages/buy-mat-plus?ref=mqmovqwq&utm_medium=affiliate&utm_source=mqmovqwq",
+        matPro: "https://wellness.woojer.com/pages/buy-mat-pro?ref=mqmovqwq&utm_medium=affiliate&utm_source=mqmovqwq"
     };
+
+    const BUSINESS_EMAIL = "mayan.fogarty@maximizeyourtech.com";
+    const BUSINESS_EMAIL_DISPLAY = "Mayan.Fogarty@maximizeyourtech.com";
+    const IG_DM_URL = "https://ig.me/m/maximizeyourtech";
+    const MESSENGER_DM_URL = "https://m.me/61580346520121";
 
     const base = location.protocol === "file:" ? "" : "/";
     const file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -26,18 +33,25 @@
 
     const SOCIAL_LINKS = [
         {
+            id: "instagram_dm",
+            label: "Instagram DM",
+            handle: "@maximizeyourtech",
+            url: IG_DM_URL,
+            icon: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+        },
+        {
+            id: "messenger_dm",
+            label: "Messenger",
+            handle: "Maximize Your Tech",
+            url: MESSENGER_DM_URL,
+            icon: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'
+        },
+        {
             id: "facebook",
             label: "Facebook",
             handle: "Maximize Your Tech",
             url: "https://www.facebook.com/profile.php?id=61580346520121",
             icon: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>'
-        },
-        {
-            id: "instagram",
-            label: "Instagram",
-            handle: "@maximizeyourtech",
-            url: "https://www.instagram.com/maximizeyourtech/",
-            icon: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
         },
         {
             id: "threads",
@@ -72,7 +86,7 @@
                 '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>' +
                 '<ul class="nav-links" id="site-nav">' +
                     items +
-                    '<li><a class="button" href="' + base + 'contact.html#quote">Request a quote</a></li>' +
+                    '<li><a class="button" href="' + base + 'contact.html#quote">Get a quote</a></li>' +
                 "</ul>" +
             "</div>";
 
@@ -96,8 +110,8 @@
                 "<div>" +
                     "<h2>Shop</h2>" +
                     "<p>Maximize Your Tech, LLC<br>560 Mc Call Way<br>Philomath, OR 97370</p>" +
-                    '<p><a href="mailto:mayan.fogarty@maximizeyourtech.com">mayan.fogarty@maximizeyourtech.com</a></p>' +
-                    '<div class="social-row" aria-label="Social media">' + socialHtml + "</div>" +
+                    '<p><strong>DM or email is best</strong> · <a href="mailto:' + BUSINESS_EMAIL + '">' + BUSINESS_EMAIL_DISPLAY + "</a></p>" +
+                    '<div class="social-row" aria-label="Direct messages and social media">' + socialHtml + "</div>" +
                 "</div>" +
                 "<div>" +
                     "<h2>Hours</h2>" +
@@ -106,23 +120,105 @@
                         "<li><span>Fri</span><span>9:00 a.m.–12:00 p.m.</span></li>" +
                         "<li><span>Sat–Sun</span><span>Closed</span></li>" +
                     "</ul>" +
+                    '<p class="fine footer-hours-note">Messages sent after hours or on weekends are answered the next business morning. After-hours events and deliveries can be scheduled in advance.</p>' +
                 "</div>" +
             "</div>" +
             '<div class="site-footer-note">' +
                 '<p class="fine">Privacy &amp; affiliate disclosure: This site uses Google Tag to measure traffic and earns commissions on qualifying Woojer affiliate purchases at no extra cost to you. Quote forms send your request directly to the shop via Web3Forms and are not stored in a database on this site.</p>' +
                 '<p class="site-footer-links">' +
                     '<a href="' + base + 'woojer.html">Woojer haptics</a> · ' +
-                    '<a href="' + base + 'contact.html#quote">Request a quote</a> · ' +
+                    '<a href="' + base + 'contact.html#quote">Get a quote</a> · ' +
                     '<a href="' + base + 'llms.txt">llms.txt</a>' +
                 "</p>" +
             "</div>";
     }
 
-    function field(label, name, type, required, bare) {
-        const req = required ? " required" : "";
+    // Sticky quick-contact bar: DM / Email / Quote
+    function mountStickyBar() {
+        if (!document.body || document.getElementById("sticky-contact-bar")) return;
+
+        const onPageQuoteIds = [
+            "goods-quote",
+            "delivery-quote",
+            "access-quote",
+            "computer-quote",
+            "woojer-quote",
+            "quote"
+        ];
+        let quoteHref = base + "contact.html#quote";
+        for (let i = 0; i < onPageQuoteIds.length; i++) {
+            if (document.getElementById(onPageQuoteIds[i])) {
+                quoteHref = "#" + onPageQuoteIds[i];
+                break;
+            }
+        }
+
+        const bar = document.createElement("nav");
+        bar.id = "sticky-contact-bar";
+        bar.className = "sticky-contact-bar";
+        bar.setAttribute("aria-label", "Quick contact");
+        bar.innerHTML =
+            '<div class="sticky-contact-inner">' +
+                '<div class="sticky-dm-wrap">' +
+                    '<button type="button" class="sticky-btn sticky-btn-dm" aria-expanded="false" aria-controls="sticky-dm-menu">' +
+                        '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
+                        "<span>DM</span>" +
+                    "</button>" +
+                    '<div id="sticky-dm-menu" class="sticky-dm-menu" hidden>' +
+                        '<a href="' + IG_DM_URL + '" target="_blank" rel="noopener noreferrer" data-social="instagram_dm">Instagram DM</a>' +
+                        '<a href="' + MESSENGER_DM_URL + '" target="_blank" rel="noopener noreferrer" data-social="messenger_dm">Facebook Messenger</a>' +
+                    "</div>" +
+                "</div>" +
+                '<a class="sticky-btn" href="mailto:' + BUSINESS_EMAIL + '">' +
+                    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>' +
+                    "<span>Email</span>" +
+                "</a>" +
+                '<a class="sticky-btn sticky-btn-quote" href="' + quoteHref + '">' +
+                    "<span>Quote</span>" +
+                "</a>" +
+            "</div>";
+
+        document.body.appendChild(bar);
+        document.body.classList.add("has-sticky-bar");
+
+        const dmBtn = bar.querySelector(".sticky-btn-dm");
+        const dmMenu = bar.querySelector("#sticky-dm-menu");
+
+        function closeMenu() {
+            dmMenu.hidden = true;
+            dmBtn.setAttribute("aria-expanded", "false");
+        }
+
+        dmBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            const willOpen = dmMenu.hidden;
+            dmMenu.hidden = !willOpen;
+            dmBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!bar.contains(e.target)) closeMenu();
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !dmMenu.hidden) {
+                closeMenu();
+                dmBtn.focus();
+            }
+        });
+    }
+
+    mountStickyBar();
+
+    const REQUIRED_MARK = ' <span class="req-mark" aria-hidden="true">*</span>';
+
+    function field(label, name, type, required, bare, idPrefix) {
+        const id = idPrefix ? (idPrefix + "-" + name) : name;
+        const req = required ? ' required aria-required="true"' : "";
+        const reqMark = required ? REQUIRED_MARK : "";
         const auto = name === "name" ? ' autocomplete="name"' : (name === "email" ? ' autocomplete="email"' : "");
-        const control = '<label for="' + name + '">' + label + "</label>" +
-            '<input id="' + name + '" name="' + name + '" type="' + type + '"' + req + auto + ">";
+        const control = '<label for="' + id + '"><span class="label-text">' + escapeAttr(label) + "</span>" + reqMark + "</label>" +
+            '<input id="' + id + '" name="' + name + '" type="' + type + '"' + req + auto + ">";
         return bare ? control : "<div>" + control + "</div>";
     }
 
@@ -217,7 +313,6 @@
         } catch (e) {}
     }
 
-    const BUSINESS_EMAIL = "mayan.fogarty@maximizeyourtech.com";
     const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
     const WEB3FORMS_ACCESS_KEY = "aedc6cba-697d-4996-bf6c-74a3c98ac987";
     // Optional: set a separate file-upload endpoint (e.g. Forminit or Basin) for free direct file attachments,
@@ -226,6 +321,15 @@
     const ENABLE_DIRECT_FILE_UPLOAD = false;
     const THANK_YOU_URL = "https://maximizeyourtech.com/request-submitted.html";
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
+
+    const BUDGET_OPTIONS = [
+        "Under $200",
+        "$200–$500",
+        "$500–$1,000",
+        "$1,000–$2,000",
+        "$2,000+",
+        "Not sure yet — send a quote"
+    ];
 
     function escapeAttr(str) {
         return String(str || "")
@@ -247,14 +351,16 @@
         statusEl.appendChild(document.createTextNode(messageText + " "));
         const link = document.createElement("a");
         link.href = "mailto:" + BUSINESS_EMAIL;
-        link.textContent = BUSINESS_EMAIL;
+        link.textContent = BUSINESS_EMAIL_DISPLAY;
         statusEl.appendChild(link);
         statusEl.appendChild(document.createTextNode("."));
         statusEl.hidden = false;
     }
 
-    function renderOptionList(options) {
-        return (options || []).map(function (opt) {
+    function renderOptionList(options, placeholderLabel) {
+        const list = options || [];
+        const placeholder = '<option value="">' + escapeAttr(placeholderLabel || "Choose one") + "</option>";
+        return placeholder + list.map(function (opt) {
             const val = typeof opt === "string" ? opt : opt.value;
             const label = typeof opt === "string" ? opt : opt.label;
             return '<option value="' + escapeAttr(val) + '">' + escapeAttr(label) + "</option>";
@@ -265,24 +371,32 @@
         return fields.map(function (f) {
             if (f.type === "file" && !ENABLE_DIRECT_FILE_UPLOAD) return "";
             const id = prefix + "-" + f.name;
-            const wrapClass = f.full ? ' class="full"' : "";
-            const req = f.required ? " required" : "";
+            const wrapAttrs = [];
+            if (f.full) wrapAttrs.push('class="full"');
+            wrapAttrs.push('data-field-wrap="' + escapeAttr(f.name) + '"');
+            if (f.when) wrapAttrs.push('data-when="' + escapeAttr(f.when.join(",")) + '"');
+            const wrapOpen = "<div " + wrapAttrs.join(" ") + ">";
+            const req = f.required ? ' required aria-required="true"' : "";
+            const reqMark = f.required ? REQUIRED_MARK : "";
             const placeholder = f.placeholder ? ' placeholder="' + escapeAttr(f.placeholder) + '"' : "";
             const hint = f.hint ? '<p class="field-hint">' + escapeAttr(f.hint) + "</p>" : "";
+            const labelHtml = '<label for="' + id + '" data-field-label="' + escapeAttr(f.name) + '">' +
+                '<span class="label-text">' + escapeAttr(f.label) + "</span>" + reqMark + "</label>";
 
             if (f.type === "select") {
-                return "<div" + wrapClass + '><label for="' + id + '" data-field-label="' + f.name + '">' + escapeAttr(f.label) + "</label>" +
+                const emptyLabel = f.placeholderOption || (f.required ? "Choose one" : "Choose one (optional)");
+                return wrapOpen + labelHtml +
                     '<select id="' + id + '" name="' + f.name + '"' + req + ">" +
-                    renderOptionList(f.options) +
+                    renderOptionList(f.options, emptyLabel) +
                     "</select>" + hint + "</div>";
             }
             if (f.type === "textarea") {
-                return "<div" + wrapClass + '><label for="' + id + '">' + escapeAttr(f.label) + "</label>" +
+                return wrapOpen + labelHtml +
                     '<textarea id="' + id + '" name="' + f.name + '"' + req + placeholder + "></textarea>" + hint + "</div>";
             }
             if (f.type === "file") {
                 const accept = f.accept ? ' accept="' + escapeAttr(f.accept) + '"' : "";
-                return "<div" + wrapClass + '><label for="' + id + '">' + escapeAttr(f.label) + "</label>" +
+                return wrapOpen + labelHtml +
                     '<div class="file-input-wrap">' +
                         '<input id="' + id + '" name="' + f.name + '" type="file"' + accept + ">" +
                         '<button type="button" class="file-clear" hidden>Remove file</button>' +
@@ -294,7 +408,7 @@
                 (f.step != null ? ' step="' + f.step + '"' : "") +
                 (f.value != null ? ' value="' + escapeAttr(f.value) + '"' : "") +
                 (f.autocomplete ? ' autocomplete="' + escapeAttr(f.autocomplete) + '"' : "");
-            return "<div" + wrapClass + '><label for="' + id + '">' + escapeAttr(f.label) + "</label>" +
+            return wrapOpen + labelHtml +
                 '<input id="' + id + '" name="' + f.name + '" type="' + f.type + '"' + req + placeholder + extra + ">" +
                 hint + "</div>";
         }).join("");
@@ -330,29 +444,108 @@
         });
     }
 
+    function setFieldLabelText(root, fieldName, text) {
+        const lbl = root.querySelector('[data-field-label="' + fieldName + '"]');
+        if (!lbl) return;
+        const span = lbl.querySelector(".label-text");
+        if (span) {
+            span.textContent = text;
+        } else {
+            lbl.textContent = text;
+        }
+    }
+
     function syncDependentFields(root, cfg) {
-        if (!cfg || !cfg.primaryField || !cfg.dependents) return;
+        if (!cfg || !cfg.primaryField) return;
         const primarySelect = root.querySelector('[name="' + cfg.primaryField + '"]');
         if (!primarySelect) return;
-        const spec = cfg.dependents[primarySelect.value];
-        if (!spec) return;
+        const primaryVal = primarySelect.value || "";
+
+        // 1. Toggle conditional fields (`when`) based on primary selection
+        root.querySelectorAll("[data-when]").forEach(function (wrap) {
+            const allowed = (wrap.getAttribute("data-when") || "").split(",").filter(Boolean);
+            const show = primaryVal !== "" && allowed.indexOf(primaryVal) !== -1;
+            wrap.hidden = !show;
+            wrap.querySelectorAll("input, select, textarea").forEach(function (ctrl) {
+                ctrl.disabled = !show;
+            });
+        });
+
+        // 2. Populate dependent select options and dynamic labels/placeholders
+        if (!cfg.dependents) return;
+        const spec = cfg.dependents[primaryVal];
+
+        if (!spec) {
+            // Primary not chosen yet: reset any dependent selects cleanly with a helpful prompt
+            const allDependentNames = {};
+            Object.keys(cfg.dependents).forEach(function (k) {
+                Object.keys(cfg.dependents[k]).forEach(function (fn) {
+                    allDependentNames[fn] = true;
+                });
+            });
+            Object.keys(allDependentNames).forEach(function (fieldName) {
+                const target = root.querySelector('[name="' + fieldName + '"]');
+                if (!target) return;
+                const fieldDef = (cfg.fields || []).find(function (f) { return f.name === fieldName; });
+                if (fieldDef && fieldDef.label) {
+                    setFieldLabelText(root, fieldName, fieldDef.label);
+                }
+                if (target.tagName === "SELECT") {
+                    target.textContent = "";
+                    const opt = document.createElement("option");
+                    opt.value = "";
+                    opt.textContent = cfg.dependentWaitLabel || "Choose an option above first";
+                    target.appendChild(opt);
+                    target.value = "";
+                    target.disabled = true;
+                } else if (fieldDef && fieldDef.placeholder != null) {
+                    target.placeholder = fieldDef.placeholder;
+                }
+            });
+            return;
+        }
+
         Object.keys(spec).forEach(function (fieldName) {
             const target = root.querySelector('[name="' + fieldName + '"]');
             if (!target) return;
             const def = spec[fieldName];
-            const items = Array.isArray(def) ? def : def.options;
             if (!Array.isArray(def) && def.label) {
-                const lbl = root.querySelector('[data-field-label="' + fieldName + '"]');
-                if (lbl) lbl.textContent = def.label;
+                setFieldLabelText(root, fieldName, def.label);
             }
-            target.textContent = "";
-            (items || []).forEach(function (item) {
-                const opt = document.createElement("option");
-                opt.value = typeof item === "string" ? item : item.value;
-                opt.textContent = typeof item === "string" ? item : item.label;
-                target.appendChild(opt);
-            });
+            if (target.tagName === "SELECT") {
+                const items = Array.isArray(def) ? def : def.options;
+                const fieldDef = (cfg.fields || []).find(function (f) { return f.name === fieldName; });
+                const placeholderText = (!Array.isArray(def) && def.placeholderOption)
+                    ? def.placeholderOption
+                    : ((fieldDef && !fieldDef.required) ? "Choose one (optional)" : "Choose one");
+                target.disabled = false;
+                target.textContent = "";
+                const emptyOpt = document.createElement("option");
+                emptyOpt.value = "";
+                emptyOpt.textContent = placeholderText;
+                target.appendChild(emptyOpt);
+                (items || []).forEach(function (item) {
+                    const opt = document.createElement("option");
+                    opt.value = typeof item === "string" ? item : item.value;
+                    opt.textContent = typeof item === "string" ? item : item.label;
+                    target.appendChild(opt);
+                });
+                target.value = "";
+            } else if (!Array.isArray(def) && def.placeholder != null) {
+                target.placeholder = def.placeholder;
+            }
         });
+    }
+
+    function highlightPreselected(selectEl) {
+        if (!selectEl) return;
+        selectEl.classList.remove("is-preselected");
+        // Trigger reflow so repeated clicks re-trigger the highlight
+        void selectEl.offsetWidth;
+        selectEl.classList.add("is-preselected");
+        setTimeout(function () {
+            selectEl.classList.remove("is-preselected");
+        }, 1800);
     }
 
     async function submitWeb3Form(opts) {
@@ -388,15 +581,22 @@
         const emailVal = String(data.get("email") || "").trim();
         const phoneVal = String(data.get("phone") || "").trim() || "Not provided";
 
+        const activeFields = fields.filter(function (f) {
+            if (f.type === "file") return false;
+            const el = form.querySelector('[name="' + f.name + '"]');
+            return el && !el.disabled;
+        });
+
         const values = {};
         const labels = {};
-        fields.forEach(function (f) {
-            if (f.type === "file") return;
+        activeFields.forEach(function (f) {
             const raw = String(data.get(f.name) || "").trim();
             values[f.name] = raw || (f.emptyText || "Not set");
             if (f.type === "select") {
                 const el = form.querySelector('[name="' + f.name + '"]');
-                labels[f.name] = (el && el.options[el.selectedIndex]) ? el.options[el.selectedIndex].text : values[f.name];
+                labels[f.name] = (raw && el && el.options[el.selectedIndex])
+                    ? el.options[el.selectedIndex].text
+                    : values[f.name];
             } else {
                 labels[f.name] = values[f.name];
             }
@@ -421,8 +621,7 @@
                 flatFields[k] = opts.extraPayload[k];
             });
         }
-        fields.forEach(function (f) {
-            if (f.type === "file") return;
+        activeFields.forEach(function (f) {
             const key = f.payloadKey || f.name;
             flatFields[key] = f.sendLabel ? labels[f.name] : values[f.name];
         });
@@ -515,6 +714,7 @@
             formKey: "goods",
             queryParam: "service",
             primaryField: "service",
+            dependentWaitLabel: "Choose a service first",
             defaultSubject: "Made Goods Quote — Maximize Your Tech",
             submitLabel: "Send Made Goods request",
             eventName: "goods_quote_request_submit",
@@ -551,14 +751,8 @@
                     type: "number",
                     min: 1,
                     step: 1,
-                    value: "1",
+                    placeholder: "1",
                     emptyText: "1"
-                },
-                {
-                    name: "color_finish",
-                    label: "Color or finish (optional)",
-                    type: "text",
-                    placeholder: "e.g. Matte black, white, natural wood, clear acrylic…"
                 },
                 {
                     name: "handoff",
@@ -575,6 +769,19 @@
                     name: "date_needed",
                     label: "Date needed (optional)",
                     type: "date"
+                },
+                {
+                    name: "budget",
+                    label: "Budget (optional)",
+                    type: "select",
+                    options: BUDGET_OPTIONS
+                },
+                {
+                    name: "color_finish",
+                    label: "Color or finish (optional)",
+                    type: "text",
+                    full: true,
+                    placeholder: "e.g. Matte black, white, natural wood, clear acrylic…"
                 },
                 {
                     name: "file_link",
@@ -745,11 +952,18 @@
                     type: "date"
                 },
                 {
+                    name: "budget",
+                    label: "Budget (optional)",
+                    type: "select",
+                    options: BUDGET_OPTIONS
+                },
+                {
                     name: "destination",
                     label: "Delivery city / address",
                     type: "text",
                     required: true,
-                    placeholder: "Philomath, Corvallis, Albany, etc."
+                    full: true,
+                    placeholder: "Philomath, Corvallis, Albany, or Willamette Valley address"
                 },
                 {
                     name: "order_number",
@@ -789,6 +1003,7 @@
             formKey: "access",
             queryParam: "service",
             primaryField: "service",
+            dependentWaitLabel: "Choose a service first",
             defaultSubject: "Event Access Quote — Maximize Your Tech",
             submitLabel: "Send event access request",
             eventName: "access_quote_request_submit",
@@ -834,15 +1049,43 @@
                     options: []
                 },
                 {
+                    name: "budget",
+                    label: "Budget (optional)",
+                    type: "select",
+                    options: BUDGET_OPTIONS
+                },
+                // Live-event specific fields
+                {
                     name: "event_date",
-                    label: "Event date or deadline (optional)",
-                    type: "date"
+                    label: "Event date (optional)",
+                    type: "date",
+                    when: ["captions", "stream"]
                 },
                 {
-                    name: "venue_or_link",
-                    label: "Venue address or video share link (optional)",
+                    name: "venue_address",
+                    label: "Venue name, address & city",
                     type: "text",
-                    placeholder: "Venue address & city, or Google Drive / Dropbox link…"
+                    required: true,
+                    full: true,
+                    when: ["captions", "stream"],
+                    placeholder: "e.g. Camp Taloali, Stayton, OR (or remote session)"
+                },
+                // Finished-video specific fields
+                {
+                    name: "video_deadline",
+                    label: "Delivery deadline (optional)",
+                    type: "date",
+                    when: ["video"]
+                },
+                {
+                    name: "video_link",
+                    label: "Video share link",
+                    type: "url",
+                    required: true,
+                    full: true,
+                    when: ["video"],
+                    placeholder: "https://drive.google.com/… or Dropbox / unlisted YouTube link",
+                    hint: "Paste a Google Drive, Dropbox, iCloud, or unlisted YouTube link so we can check audio clarity before work starts."
                 },
                 {
                     name: "attachment",
@@ -855,11 +1098,11 @@
                 {
                     name: "details",
                     payloadKey: "message",
-                    label: "Run of show & setup details",
+                    label: "Project details",
                     type: "textarea",
                     required: true,
                     full: true,
-                    placeholder: "Schedule, screen placement, cameras/speakers on stage, or captioning notes…"
+                    placeholder: "Event schedule, room setup, or video captioning notes…"
                 }
             ],
             dependents: {
@@ -898,6 +1141,10 @@
                             "Room captions + live stream",
                             "Room captions + post-event captioned video"
                         ]
+                    },
+                    details: {
+                        label: "Run of show & room setup details",
+                        placeholder: "Schedule, number of speakers/mics, where the caption screen goes, and any venue load-in notes…"
                     }
                 },
                 stream: {
@@ -936,6 +1183,10 @@
                             "Remote stream switching",
                             "Live stream only"
                         ]
+                    },
+                    details: {
+                        label: "Run of show & broadcast details",
+                        placeholder: "Schedule, cameras or slides to switch between, speakers on stage/remote, and venue internet info…"
                     }
                 },
                 video: {
@@ -973,6 +1224,10 @@
                             "Rush deadline",
                             "Multiple videos / series"
                         ]
+                    },
+                    details: {
+                        label: "Video & captioning notes",
+                        placeholder: "Speaker names or special terminology, where the video will be posted, and any styling preferences…"
                     }
                 }
             },
@@ -989,6 +1244,7 @@
             formKey: "computer",
             queryParam: "tier",
             primaryField: "tier",
+            dependentWaitLabel: "Choose a build tier first",
             defaultSubject: "Computer Quote — Maximize Your Tech",
             submitLabel: "Send computer request",
             eventName: "computer_quote_request_submit",
@@ -1000,7 +1256,7 @@
                     required: true,
                     sendLabel: true,
                     options: [
-                        { value: "entry", label: "Entry build (Quoted + $100–$200 assembly)" },
+                        { value: "entry", label: "Entry build (From $650 + $100–$200 assembly)" },
                         { value: "mid", label: "Mid-range build ($1,000–$1,800 + $100–$200 assembly)" },
                         { value: "high", label: "High-end build (Quoted + $100–$200 assembly)" },
                         { value: "upgrade", label: "Hardware upgrade ($50–$100+ labor)" }
@@ -1056,7 +1312,8 @@
                     options: [
                         "Not sure yet — quote from parts list",
                         "Under $500 (upgrade / parts swap)",
-                        "$800–$1,200",
+                        "$650–$900 (Entry build)",
+                        "$900–$1,200",
                         "$1,200–$1,800",
                         "$1,800–$2,500",
                         "$2,500+"
@@ -1209,6 +1466,7 @@
                     label: "Woojer model",
                     type: "select",
                     required: true,
+                    full: true,
                     sendLabel: true,
                     options: [
                         { value: "vest4", label: "Woojer Vest 4 — Core Black ($479 MSRP)" },
@@ -1240,7 +1498,7 @@
                     type: "number",
                     min: 1,
                     step: 1,
-                    value: "1",
+                    placeholder: "1",
                     emptyText: "1"
                 },
                 {
@@ -1282,6 +1540,12 @@
                     ]
                 },
                 {
+                    name: "budget",
+                    label: "Budget (optional)",
+                    type: "select",
+                    options: BUDGET_OPTIONS
+                },
+                {
                     name: "date_needed",
                     label: "Date needed (optional)",
                     type: "date"
@@ -1291,7 +1555,7 @@
                     label: "Location (city / state)",
                     type: "text",
                     full: true,
-                    placeholder: "Philomath, Corvallis, Portland, or shipping ZIP…"
+                    placeholder: "Philomath, Corvallis, Albany, Portland, or shipping ZIP…"
                 },
                 {
                     name: "details",
@@ -1316,21 +1580,22 @@
         const container = document.getElementById(cfg.mountId);
         if (!container) return;
 
-        const hasFile = cfg.fields.some(function (f) { return f.type === "file"; });
+        const hasFile = ENABLE_DIRECT_FILE_UPLOAD && cfg.fields.some(function (f) { return f.type === "file"; });
         const enctype = hasFile ? ' enctype="multipart/form-data"' : "";
         const actionUrl = hasFile ? FILE_UPLOAD_ENDPOINT : WEB3FORMS_ENDPOINT;
 
         container.innerHTML =
             '<form class="quote-form" method="post" action="' + actionUrl + '"' + enctype + ">" +
+                '<p class="form-legend"><span class="req-mark" aria-hidden="true">*</span> Required fields</p>' +
                 '<input type="hidden" name="access_key" value="' + WEB3FORMS_ACCESS_KEY + '">' +
                 '<input type="hidden" name="from_name" value="Maximize Your Tech Website">' +
                 '<input type="hidden" name="subject" value="' + escapeAttr(cfg.defaultSubject) + '">' +
                 '<input type="hidden" name="redirect" value="' + THANK_YOU_URL + '">' +
                 '<input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" aria-hidden="true">' +
                 '<div class="form-grid">' +
-                    field("Name", "name", "text", true, false) +
-                    field("Email", "email", "email", true, false) +
-                    '<div><label for="' + cfg.formKey + '-phone">Phone / text (optional)</label>' +
+                    field("Name", "name", "text", true, false, cfg.formKey) +
+                    field("Email", "email", "email", true, false, cfg.formKey) +
+                    '<div><label for="' + cfg.formKey + '-phone"><span class="label-text">Phone / text (optional)</span></label>' +
                         '<input id="' + cfg.formKey + '-phone" name="phone" type="tel" autocomplete="tel" placeholder="For text / SMS updates"></div>' +
                     renderFieldsHtml(cfg.fields, cfg.formKey) +
                     '<div class="full form-actions">' +
@@ -1350,7 +1615,8 @@
         wireFileInputs(form, statusEl);
 
         if (primarySelect) {
-            const qp = cfg.queryParam ? new URLSearchParams(location.search).get(cfg.queryParam) : null;
+            const params = new URLSearchParams(location.search);
+            const qp = cfg.queryParam ? (params.get(cfg.queryParam) || params.get("offer")) : null;
             if (qp) {
                 const match = Array.prototype.some.call(primarySelect.options, function (o) { return o.value === qp; });
                 if (match) primarySelect.value = qp;
@@ -1371,6 +1637,7 @@
                     if (match) {
                         primarySelect.value = val;
                         syncDependentFields(form, cfg);
+                        highlightPreselected(primarySelect);
                     }
                 });
             });
@@ -1405,36 +1672,40 @@
     if (mount) {
         const GENERAL_FIELDS = [
             { name: "date_needed", label: "Date needed (optional)", type: "date" },
-            { name: "place", label: "Place (optional)", type: "text", placeholder: "Philomath, Corvallis, Albany, etc." },
-            { name: "details", payloadKey: "message", label: "What you need", type: "textarea", required: true, full: true }
+            { name: "budget", label: "Budget (optional)", type: "select", options: BUDGET_OPTIONS },
+            { name: "place", label: "City / location (optional)", type: "text", full: true, placeholder: "Philomath, Corvallis, Albany, Willamette Valley, or Portland" },
+            { name: "details", payloadKey: "message", label: "What you need", type: "textarea", required: true, full: true, placeholder: "Tell us what you’re looking for, timeline, and any helpful details…" }
         ];
 
+        // Broad categories leave the sub-tier un-selected (`preset: null`) so nothing is pre-selected by default.
+        // Specific offers carry their exact selection cleanly.
         const OFFER_TO_SERVICE = {
-            delivery: { spec: "delivery", preset: "standard" },
+            delivery: { spec: "delivery", preset: null },
             captions: { spec: "access", preset: "captions" },
             stream: { spec: "access", preset: "stream" },
             video: { spec: "access", preset: "video" },
-            goods: { spec: "goods", preset: "vinyl" },
-            computer: { spec: "computer", preset: "mid" },
-            woojer: { spec: "woojer", preset: "mixed" },
+            goods: { spec: "goods", preset: null },
+            computer: { spec: "computer", preset: null },
+            woojer: { spec: "woojer", preset: null },
             "woojer-vest": { spec: "woojer", preset: "vest4" },
             "woojer-strap": { spec: "woojer", preset: "strap4" },
             "woojer-mat": { spec: "woojer", preset: "mat" }
         };
 
         mount.innerHTML =
-            '<form class="quote-form" method="post" action="' + WEB3FORMS_ENDPOINT + '" enctype="multipart/form-data">' +
+            '<form class="quote-form" method="post" action="' + WEB3FORMS_ENDPOINT + '">' +
+                '<p class="form-legend"><span class="req-mark" aria-hidden="true">*</span> Required fields</p>' +
                 '<input type="hidden" name="access_key" value="' + WEB3FORMS_ACCESS_KEY + '">' +
                 '<input type="hidden" name="from_name" value="Maximize Your Tech Website">' +
                 '<input type="hidden" name="subject" value="Quote request — Maximize Your Tech">' +
                 '<input type="hidden" name="redirect" value="' + THANK_YOU_URL + '">' +
                 '<input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" aria-hidden="true">' +
                 '<div class="form-grid">' +
-                    field("Name", "name", "text", true, false) +
-                    field("Email", "email", "email", true, false) +
-                    '<div><label for="quote-phone">Phone / text (optional)</label>' +
+                    field("Name", "name", "text", true, false, "quote") +
+                    field("Email", "email", "email", true, false, "quote") +
+                    '<div><label for="quote-phone"><span class="label-text">Phone / text (optional)</span></label>' +
                         '<input id="quote-phone" name="phone" type="tel" autocomplete="tel" placeholder="For text / SMS updates"></div>' +
-                    '<div><label for="offer">Offer</label><select id="offer" name="offer" required>' +
+                    '<div><label for="offer"><span class="label-text">Service</span>' + REQUIRED_MARK + '</label><select id="offer" name="offer" required aria-required="true">' +
                         '<option value="">Choose one</option>' +
                         '<option value="delivery">Tech delivery &amp; onsite setup</option>' +
                         '<option value="captions">Live room captions</option>' +
@@ -1467,7 +1738,7 @@
         let activeSpec = null;
         let activeFields = GENERAL_FIELDS;
 
-        function renderDynamicOfferFields() {
+        function renderDynamicOfferFields(explicitSubValue) {
             const mapping = OFFER_TO_SERVICE[offerSelect.value];
             activeSpec = mapping ? SERVICE_SPECS[mapping.spec] : null;
             activeFields = activeSpec ? activeSpec.fields : GENERAL_FIELDS;
@@ -1477,9 +1748,10 @@
 
             if (activeSpec && activeSpec.primaryField) {
                 const ps = dynamicSlot.querySelector('[name="' + activeSpec.primaryField + '"]');
-                if (ps && mapping.preset) {
-                    const match = Array.prototype.some.call(ps.options, function (o) { return o.value === mapping.preset; });
-                    if (match) ps.value = mapping.preset;
+                const presetVal = explicitSubValue || (mapping ? mapping.preset : null);
+                if (ps && presetVal) {
+                    const match = Array.prototype.some.call(ps.options, function (o) { return o.value === presetVal; });
+                    if (match) ps.value = presetVal;
                 }
                 syncDependentFields(dynamicSlot, activeSpec);
                 if (ps) {
@@ -1490,12 +1762,16 @@
             }
         }
 
-        const requested = new URLSearchParams(location.search).get("offer");
+        const params = new URLSearchParams(location.search);
+        const requested = params.get("offer");
+        const explicitSub = params.get("service") || params.get("tier") || params.get("model");
         if (requested && (OFFER_TO_SERVICE[requested] || requested === "other")) {
             offerSelect.value = requested;
         }
-        renderDynamicOfferFields();
-        offerSelect.addEventListener("change", renderDynamicOfferFields);
+        renderDynamicOfferFields(explicitSub);
+        offerSelect.addEventListener("change", function () {
+            renderDynamicOfferFields(null);
+        });
 
         form.addEventListener("submit", function (event) {
             event.preventDefault();
